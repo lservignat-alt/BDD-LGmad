@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+  <meta name="description" content="Rollator 4 roues standard — aide à la marche LGm@d. Prix public TTC, prise en charge LPPR.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LGm@d – Fiche produit</title>
+
+<link rel="stylesheet" href="../../styles/common.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --lg-green:#294e46;
+  --lg-green-soft:#e8f3ef;
+  --lg-orange:#e97123;
+  --lg-orange-soft:#fcf1e8;
+  --text:#17212b;
+  --muted:#667085;
+  --border:#e6ece9;
+  --bg:#f6f8f7;
+  --white:#ffffff;
+  --radius:16px;
+  --shadow:0 14px 32px rgba(23,33,43,.06);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Inter,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+.wrap{
+  max-width:1200px;
+  margin:auto;
+  padding:30px;
+}
+
+.hero{
+  display:grid;
+  grid-template-columns:420px 1fr;
+  gap:30px;
+}
+
+.card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:22px;
+}
+
+.gallery img{
+  max-width:100%;
+  display:block;
+}
+
+.main-image{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  background:#fafcfc;
+}
+
+.thumbs{
+  display:flex;
+  gap:8px;
+  margin-top:10px;
+  flex-wrap:wrap;
+}
+
+.thumb{
+  width:70px;
+  height:70px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:4px;
+  background:#fff;
+  cursor:pointer;
+  object-fit:contain;
+}
+
+.title{
+  font-size:34px;
+  line-height:1.08;
+  margin:0 0 10px;
+  letter-spacing:-0.02em;
+}
+
+.product-status{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin:0 0 14px;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:7px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  line-height:1;
+  border:1px solid transparent;
+  white-space:nowrap;
+}
+
+.badge-sale{
+  background:var(--lg-green-soft);
+  color:var(--lg-green);
+  border-color:#cfe2db;
+}
+
+.badge-rental{
+  background:var(--lg-orange-soft);
+  color:var(--lg-orange);
+  border-color:#f3d6bf;
+}
+
+.badge-provider{
+  background:#f4f7f6;
+  color:#39544d;
+  border-color:#dde7e3;
+}
+
+.badge-service{
+  background:#fff6ef;
+  color:#b85f1f;
+  border-color:#f1dcc8;
+}
+
+.partner-logo{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 10px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:#fff;
+}
+
+.partner-logo img{
+  width:18px;
+  height:18px;
+  object-fit:contain;
+  display:block;
+}
+
+.partner-logo span{
+  font-size:12px;
+  font-weight:700;
+  color:var(--text);
+}
+
+.ref{
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:20px;
+}
+
+.price-line{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.price-label{
+  font-size:13px;
+  color:var(--muted);
+}
+
+.price-value{
+  font-size:40px;
+  font-weight:800;
+  color:var(--lg-green);
+  line-height:1;
+  letter-spacing:-0.03em;
+  margin-top:4px;
+}
+
+.price-unit{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.toggle-coverage{
+  background:none;
+  border:none;
+  color:var(--lg-green);
+  font-weight:700;
+  cursor:pointer;
+  font-size:13px;
+  padding:0;
+  margin-top:4px;
+}
+
+.toggle-coverage:hover{
+  text-decoration:underline;
+}
+
+.lppr-box{
+  background:var(--lg-green-soft);
+  padding:14px;
+  border-radius:12px;
+  margin-top:14px;
+  border:1px solid #d7e6e1;
+}
+
+.lppr-box a{
+  color:var(--lg-green);
+  font-weight:700;
+  text-decoration:none;
+}
+
+.lppr-box a:hover{
+  text-decoration:underline;
+}
+
+.desc{
+  margin-top:16px;
+  line-height:1.65;
+  color:#31404d;
+  font-size:15px;
+}
+
+.actions{
+  margin-top:20px;
+}
+
+.btn{
+  padding:14px 20px;
+  background:var(--lg-green);
+  color:white;
+  border:none;
+  border-radius:10px;
+  font-weight:700;
+  font-size:15px;
+  cursor:pointer;
+}
+
+.coverage-box{
+  display:none;
+  margin-top:18px;
+  border:1px solid var(--border);
+  padding:18px;
+  border-radius:12px;
+  background:#fafcfc;
+}
+
+.coverage-box h3{
+  margin:0 0 14px;
+  font-size:18px;
+}
+
+.coverage-item{
+  margin-bottom:12px;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.coverage-note{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+  margin-top:10px;
+}
+
+.section{
+  margin-top:30px;
+}
+
+.section.card{
+  padding:22px;
+}
+
+.section h2{
+  margin:0 0 16px;
+  font-size:22px;
+  letter-spacing:-0.02em;
+}
+
+.text-block{
+  font-size:15px;
+  line-height:1.7;
+  color:#31404d;
+}
+
+.text-block p{
+  margin:0;
+}
+
+.spec-row{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  padding:11px 0;
+  border-bottom:1px solid #edf1ef;
+  font-size:14px;
+}
+
+.spec-row:last-child{
+  border-bottom:none;
+}
+
+.spec-row span:first-child{
+  color:var(--muted);
+}
+
+.spec-row span:last-child{
+  font-weight:700;
+  text-align:right;
+}
+
+.docs-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.doc-link{
+  display:block;
+  color:var(--lg-green);
+  text-decoration:none;
+  font-weight:600;
+  font-size:15px;
+}
+
+.doc-link:hover{
+  text-decoration:underline;
+}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <div class="hero">
+
+    <div class="card gallery">
+      <div class="main-image">
+        <img id="mainImage" src="php/phputils/readged.php?thotid=1716802592973511338369&idModel=141" alt="Rollator 4 roues standard">
+      </div>
+
+      <div class="thumbs">
+        <img loading="lazy" class="thumb" src="php/phputils/readged.php?thotid=1716802592973511338369&idModel=141" onclick="changeImage(this)" alt="">
+        <img loading="lazy" class="thumb" src="php/phputils/readged.php?thotid=1716802594448511338369&idModel=141" onclick="changeImage(this)" alt="">
+        <img loading="lazy" class="thumb" src="php/phputils/readged.php?thotid=1716802593622511338369&idModel=141" onclick="changeImage(this)" alt="">
+        <img loading="lazy" class="thumb" src="php/phputils/readged.php?thotid=1716802594233511338369&idModel=141" onclick="changeImage(this)" alt="">
+      </div>
+    </div>
+
+    <div class="card">
+
+      <h1 class="title">Rollator 4 roues standard</h1>
+
+      <div class="product-status">
+        <span class="badge badge-sale">Vente</span>
+        <span class="badge badge-service">Direct prestataire</span>
+
+        <div class="partner-logo">
+          <img loading="lazy" src="resources/images/prestataire-logo.png" alt="Logo prestataire">
+          <span>Prestataire partenaire</span>
+        </div>
+      </div>
+
+      <div class="ref">Référence : ROLL4STD</div>
+
+      <div class="price-line">
+        <div>
+          <div class="price-label">Prix public TTC</div>
+          <div class="price-value" id="prixPublic">83,81 €</div>
+          <div class="price-unit">/ unité</div>
+        </div>
+
+        <button class="toggle-coverage" onclick="toggleCoverage()">
+          Voir la prise en charge
+        </button>
+      </div>
+
+      <div class="lppr-box">
+        Base LPPR : <strong id="baseLppr">53,81 €</strong><br>
+        Code LPPR : <strong>6257266</strong><br>
+        <a href="http://www.codage.ext.cnamts.fr/cgi/tips/cgi-fiche?p_code_tips=6257266&p_menu=FICHE" target="_blank" rel="noopener noreferrer">
+          Voir la fiche officielle Ameli
+        </a>
+      </div>
+
+      <p class="desc">
+        Une aide au déplacement pratique et sécurisante. Ce rollator permet de maintenir l’autonomie de marche tout en apportant un appui stable. Il dispose d’un siège intégré, d’un panier de transport et d’un système de freinage sécurisé.
+      </p>
+
+      <div class="coverage-box" id="coverageBox">
+        <h3>Estimation de prise en charge</h3>
+
+        <div class="coverage-item">
+          <strong>ALD liée à l’équipement</strong><br>
+          Remboursement possible : <span id="rembAld"></span><br>
+          Reste à charge indicatif : <span id="resteAld"></span>
+        </div>
+
+        <div class="coverage-item">
+          <strong>Hors ALD</strong><br>
+          Remboursement Sécurité sociale : <span id="rembNormal"></span><br>
+          Reste à charge sans mutuelle : <span id="resteNormal"></span>
+        </div>
+
+        <div class="coverage-item">
+          <strong>Avec mutuelle</strong><br>
+          La complémentaire peut couvrir tout ou partie du complément.
+        </div>
+
+        <div class="coverage-note">
+          Estimation donnée à titre indicatif selon la base LPPR. Le remboursement dépend de la prescription, du lien avec l’ALD et du contrat de complémentaire santé.
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn">Ajouter au panier</button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section card">
+    <h2>Points forts</h2>
+    <div class="text-block">
+      <p>
+        Siège et panier intégrés. Porte-canne inclus. Poignées ergonomiques réglables.
+        Freinage sécurisé. Structure pliable facilitant le transport et le rangement.
+      </p>
+    </div>
+  </div>
+
+  <div class="section card">
+    <h2>Caractéristiques techniques</h2>
+
+    <div class="spec-row"><span>Hauteur réglable</span><span>79 à 100 cm</span></div>
+    <div class="spec-row"><span>Dimensions</span><span>67 × 61 cm</span></div>
+    <div class="spec-row"><span>Dimensions plié</span><span>26 × 61 × 86 cm</span></div>
+    <div class="spec-row"><span>Poids</span><span>9,8 kg</span></div>
+    <div class="spec-row"><span>Poids utilisateur max</span><span>130 kg</span></div>
+  </div>
+
+  <div class="section card">
+    <h2>Le mot de l’expert</h2>
+    <div class="text-block">
+      <p>
+        Les rollators à quatre roues offrent généralement un déplacement plus fluide et confortable.
+        Ils conviennent particulièrement aux patients ayant besoin d’un appui stable lors de leurs déplacements quotidiens.
+      </p>
+    </div>
+  </div>
+
+  <div class="section card">
+    <h2>Documents</h2>
+    <div class="docs-list">
+      <a class="doc-link" href="php/phputils/readged.php?thotid=1732617061073511338369&idModel=141" target="_blank">
+        Fiche technique
+      </a>
+
+      <a class="doc-link" href="php/phputils/readged.php?thotid=1732617145500511338369&idModel=141" target="_blank">
+        Documentation produit
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<script src="../scripts/catalogue-db.js"></script>
+<script>
+/* ------------------------------------------------------------------ */
+/*  Fiche produit — données statiques + enrichissement depuis IndexedDB */
+/* ------------------------------------------------------------------ */
+
+function euro(v){ return Number(v).toFixed(2).replace('.',',') + ' €'; }
+
+function changeImage(img){
+  document.getElementById("mainImage").src = img.src;
+}
+
+function toggleCoverage(){
+  const box = document.getElementById("coverageBox");
+  box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+function calcCoverage(prix, lppr){
+  const rembAld    = lppr;
+  const rembNormal = lppr * 0.6;
+  document.getElementById("rembAld").innerText    = euro(rembAld);
+  document.getElementById("rembNormal").innerText = euro(rembNormal);
+  document.getElementById("resteAld").innerText   = euro(prix - rembAld);
+  document.getElementById("resteNormal").innerText= euro(prix - rembNormal);
+}
+
+/* Données statiques de la fiche (fallback si pas en base) */
+const STATIC = {
+  prix : 83.81,
+  lppr : 53.81,
+};
+
+/* Enrichissement depuis IndexedDB si ref= présent en URL */
+async function enrichFromDB(){
+  const params = new URLSearchParams(window.location.search);
+  const ref    = params.get('ref');
+
+  calcCoverage(STATIC.prix, STATIC.lppr); // valeur par défaut
+
+  if (!ref) return;
+
+  try {
+    const p = await CatalogueDB.getProduit(ref);
+    if (!p) return;
+
+    /* Prix & LPPR */
+    const prix = p.prix_ttc || STATIC.prix;
+    const lppr = p.base_lppr || STATIC.lppr;
+
+    const prixEl = document.getElementById('prixPublic');
+    const lpprEl = document.getElementById('baseLppr');
+    if (prixEl) prixEl.textContent = euro(prix);
+    if (lpprEl) lpprEl.textContent = euro(lppr);
+
+    calcCoverage(prix, lppr);
+
+    /* Titre & ref */
+    const titleEl = document.querySelector('.title');
+    const refEl   = document.querySelector('.ref');
+    if (titleEl && p.nom)       titleEl.textContent = p.nom;
+    if (refEl   && p.reference) refEl.textContent   = 'Référence : ' + p.reference;
+
+    /* Code LPPR */
+    if (p.code_lppr) {
+      const codeLpprEl = document.querySelector('.lppr-box strong:nth-child(2)');
+      // injection simple dans la lppr-box
+      const lpprBox = document.querySelector('.lppr-box');
+      if (lpprBox) {
+        const codeStrong = lpprBox.querySelectorAll('strong')[1];
+        if (codeStrong) codeStrong.textContent = p.code_lppr;
+      }
+    }
+
+    /* Description */
+    if (p.description) {
+      const descEl = document.querySelector('.desc');
+      if (descEl) descEl.textContent = p.description;
+    }
+
+    /* Points forts */
+    if (p.points_forts) {
+      const pfEls = document.querySelectorAll('.text-block p');
+      if (pfEls[0]) pfEls[0].textContent = p.points_forts;
+    }
+
+    /* Caractéristiques techniques */
+    if (p.specs && p.specs.length) {
+      const specsContainer = document.querySelector('.section.card:nth-of-type(2)');
+      if (specsContainer) {
+        const rows = specsContainer.querySelectorAll('.spec-row');
+        rows.forEach(r => r.remove());
+        p.specs.forEach(s => {
+          const row = document.createElement('div');
+          row.className = 'spec-row';
+          row.innerHTML = '<span>' + s.label + '</span><span>' + s.valeur + '</span>';
+          specsContainer.appendChild(row);
+        });
+      }
+    }
+
+    /* Mot de l'expert */
+    if (p.expert) {
+      const expertEls = document.querySelectorAll('.text-block p');
+      if (expertEls[1]) expertEls[1].textContent = p.expert;
+    }
+
+    /* Documents */
+    if (p.documents && p.documents.length) {
+      const docsList = document.querySelector('.docs-list');
+      if (docsList) {
+        docsList.innerHTML = '';
+        p.documents.forEach(d => {
+          const a = document.createElement('a');
+          a.className = 'doc-link';
+          a.href      = d.url || '#';
+          a.target    = '_blank';
+          a.textContent = d.label;
+          docsList.appendChild(a);
+        });
+      }
+    }
+
+    /* Image */
+    if (p.image_url) {
+      const mainImg = document.getElementById('mainImage');
+      if (mainImg) mainImg.src = p.image_url;
+    }
+
+    /* Titre de l'onglet */
+    document.title = 'LGm@d – ' + p.nom;
+
+  } catch(e) {
+    console.warn('Enrichissement IndexedDB ignoré :', e);
+    calcCoverage(STATIC.prix, STATIC.lppr);
+  }
+}
+
+enrichFromDB();
+</script>
+
+</body>
+</html>

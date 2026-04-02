@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="description" content="Catalogue produits LGm@d — aides techniques et matériel médical pour le maintien à domicile.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LGm@d – Catalogue produits</title>
+
+  <link rel="stylesheet" href="../styles/common.css">
+  <link rel="stylesheet" href="../styles/common.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --lg-green:#294e46;
+      --lg-green-2:#3a6b61;
+      --lg-green-soft:#e8f3ef;
+      --lg-orange:#e97123;
+      --lg-orange-soft:#fcf1e8;
+
+      --text:#17212b;
+      --muted:#667085;
+      --border:#e3e9e5;
+      --white:#ffffff;
+      --bg:#f7f8f5;
+
+      --shadow-xs:0 2px 8px rgba(23,33,43,.04);
+      --shadow-soft:0 10px 24px rgba(23,33,43,.05);
+      --shadow:0 16px 38px rgba(23,33,43,.08);
+
+      --radius-xl:28px;
+      --radius-lg:22px;
+      --radius-md:18px;
+      --radius-sm:14px;
+
+      --max:1500px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+
+    body{
+      margin:0;
+      font-family:Inter, Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, #f7f1e8 0%, transparent 24%),
+        radial-gradient(circle at right 12% top 10%, rgba(233,113,35,.05) 0%, transparent 18%),
+        linear-gradient(180deg, #f3eee7 0%, #f7f8f5 100%);
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    .container{
+      width:min(var(--max), calc(100% - 40px));
+      margin:0 auto;
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(255,255,255,.84);
+      border-bottom:1px solid rgba(227,233,229,.9);
+      box-shadow:0 4px 18px rgba(23,33,43,.045);
+      backdrop-filter:blur(14px);
+    }
+
+    .topbar-inner{
+      display:grid;
+      grid-template-columns:180px 1fr auto;
+      gap:14px;
+      align-items:center;
+      padding:10px 0;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+    }
+
+    .logo img{
+      height:34px;
+      width:auto;
+    }
+
+    .search{
+      display:flex;
+      align-items:center;
+      min-height:46px;
+      border-radius:14px;
+      background:rgba(255,255,255,.94);
+      border:1px solid var(--border);
+      box-shadow:var(--shadow-xs);
+      overflow:hidden;
+    }
+
+    .search input{
+      flex:1;
+      border:none;
+      outline:none;
+      background:transparent;
+      padding:0 16px;
+      font-size:15px;
+      color:var(--text);
+    }
+
+    .search input::placeholder{
+      color:#7e8a94;
+    }
+
+    .search button{
+      border:none;
+      background:transparent;
+      padding:0 16px;
+      color:var(--lg-green);
+      font-size:17px;
+      cursor:pointer;
+    }
+
+    .back-link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:#fff;
+      box-shadow:var(--shadow-xs);
+      font-size:14px;
+      font-weight:700;
+      color:var(--lg-green);
+    }
+
+    .page-head{
+      padding:26px 0 18px;
+    }
+
+    .page-head h1{
+      margin:0 0 8px;
+      font-size:44px;
+      line-height:1.02;
+      letter-spacing:-.03em;
+      color:var(--lg-green);
+    }
+
+    .page-head p{
+      margin:0;
+      font-size:16px;
+      line-height:1.5;
+      color:var(--muted);
+      max-width:760px;
+    }
+
+    .catalog-shell{
+      border-radius:26px;
+      padding:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.78) 0%, rgba(255,255,255,.62) 100%);
+      border:1px solid rgba(227,233,229,.92);
+      box-shadow:var(--shadow-soft);
+      backdrop-filter:blur(8px);
+      margin-bottom:34px;
+    }
+
+    .catalog-toolbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .catalog-toolbar-left{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .catalog-chip{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      height:30px;
+      padding:0 12px;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid var(--border);
+      font-size:12px;
+      font-weight:800;
+      color:#566571;
+      box-shadow:var(--shadow-xs);
+    }
+
+    .catalog-result{
+      font-size:14px;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .catalog-grid{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:18px;
+    }
+
+    .catalog-card{
+      display:flex;
+      flex-direction:column;
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(227,233,229,.95);
+      background:linear-gradient(180deg, #ffffff 0%, #fcfcfb 100%);
+      box-shadow:0 10px 20px rgba(23,33,43,.04);
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .catalog-card:hover{
+      transform:translateY(-3px);
+      box-shadow:0 16px 28px rgba(23,33,43,.08);
+    }
+
+    .catalog-card-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+      padding:14px 14px 0;
+    }
+
+    .catalog-badges{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      height:26px;
+      padding:0 10px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      line-height:1;
+      border:1px solid transparent;
+      white-space:nowrap;
+    }
+
+    .badge-sale{
+      background:var(--lg-green-soft);
+      color:var(--lg-green);
+      border-color:#d6e6df;
+    }
+
+    .badge-service{
+      background:var(--lg-orange-soft);
+      color:var(--lg-orange);
+      border-color:#f0dac7;
+    }
+
+    .catalog-card-image{
+      height:180px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:16px 18px 8px;
+      text-align:center;
+    }
+
+    .catalog-card-image img{
+      max-height:150px;
+      object-fit:contain;
+    }
+
+    .catalog-card-image.placeholder{
+      color:#4f645d;
+      font-weight:700;
+      background:
+        radial-gradient(circle at top right, rgba(41,78,70,.05) 0%, transparent 20%),
+        linear-gradient(135deg, #f6fbf8 0%, #ffffff 100%);
+      border-bottom:1px solid #eef2f4;
+    }
+
+    .catalog-card-body{
+      padding:14px;
+      display:flex;
+      flex-direction:column;
+      gap:7px;
+      flex:1;
+    }
+
+    .catalog-card-title{
+      font-size:18px;
+      line-height:1.2;
+      font-weight:800;
+      color:#123127;
+      margin:0;
+    }
+
+    .catalog-ref{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .catalog-meta{
+      min-height:38px;
+      font-size:14px;
+      color:#41525d;
+      line-height:1.4;
+    }
+
+    .catalog-price{
+      margin-top:4px;
+      font-size:24px;
+      font-weight:800;
+      color:var(--lg-green);
+      letter-spacing:-.02em;
+    }
+
+    .catalog-subprice{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .catalog-card-footer{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:14px;
+      border-top:1px solid #edf1ef;
+    }
+
+    .catalog-link{
+      font-size:14px;
+      font-weight:700;
+      color:var(--lg-green);
+    }
+
+    .catalog-arrow{
+      width:32px;
+      height:32px;
+      display:grid;
+      place-items:center;
+      border-radius:10px;
+      background:#edf5f1;
+      color:var(--lg-green);
+      font-size:16px;
+      font-weight:800;
+    }
+
+    footer{
+      margin-top:14px;
+      padding:28px 0 42px;
+      background:rgba(255,255,255,.72);
+      border-top:1px solid rgba(227,233,229,.92);
+      text-align:center;
+      font-size:14px;
+      color:var(--muted);
+      backdrop-filter:blur(8px);
+    }
+
+    @media (max-width:1100px){
+      .catalog-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+
+    @media (max-width:900px){
+      .topbar-inner{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width:760px){
+      .container{
+        width:min(var(--max), calc(100% - 24px));
+      }
+
+      .catalog-grid{
+        grid-template-columns:1fr;
+      }
+
+      .page-head h1{
+        font-size:34px;
+      }
+
+      .page-head p{
+        font-size:15px;
+      }
+
+      .catalog-shell{
+        padding:16px 14px;
+      }
+    }
+
+    .admin-link{
+      background:var(--lg-green-soft) !important;
+      border-color:#c6ddd7 !important;
+      color:var(--lg-green) !important;
+      text-decoration:none;
+    }
+    .admin-link:hover{
+      background:var(--lg-green);
+      color:#fff !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="logo">
+        <a href="index.html">
+          <img src="images/LGmad-logo.png" alt="LGm@d">
+        </a>
+      </div>
+
+      <div class="search">
+        <input type="text" placeholder="Rechercher un produit, une solution, une référence" />
+        <button aria-label="Rechercher">🔍</button>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="admin.html" class="back-link admin-link" title="Administration catalogue">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+          Admin
+        </a>
+        <a href="index.html" class="back-link">← Accueil</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <h1>Catalogue produits</h1>
+      <p>Accédez directement aux solutions LGm@d, ouvrez la miniature produit puis la fiche détaillée.</p>
+    </section>
+
+    <section class="catalog-shell">
+      <div class="catalog-toolbar">
+        <div class="catalog-toolbar-left">
+          <span class="catalog-chip">Catalogue conseil</span>
+          <span class="catalog-chip">Prix publics TTC</span>
+        </div>
+
+        <div class="catalog-result" id="catalogResult">Chargement…</div>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid">
+        <div class="catalog-empty" id="catalogEmpty" style="display:none">
+          <div style="text-align:center;padding:60px 20px;color:var(--muted);">
+            <div style="font-size:48px;margin-bottom:16px;">📦</div>
+            <div style="font-weight:700;font-size:18px;margin-bottom:8px;">Catalogue vide</div>
+            <div style="font-size:14px;">Importez des produits depuis la <a href="admin.html" style="color:var(--lg-green);font-weight:700;">page d'administration</a>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Prototype catalogue LGm@d
+  </footer>
+
+  <script src="scripts/catalogue-db.js"></script>
+  <script>
+  /* ------------------------------------------------------------------ */
+  /*  Catalogue dynamique — lit IndexedDB                                */
+  /* ------------------------------------------------------------------ */
+
+  const BADGE_MAP = {
+    vente       : { label: 'Vente',       cls: 'badge-sale'    },
+    location    : { label: 'Location',    cls: 'badge-rental'  },
+    prestataire : { label: 'Prestataire', cls: 'badge-service' },
+  };
+
+  function euro(v) {
+    return Number(v).toFixed(2).replace('.', ',') + ' €';
+  }
+
+  function buildBadges(badges) {
+    if (!badges || !badges.length) return '';
+    return badges.map(b => {
+      const info = BADGE_MAP[b] || { label: b, cls: 'badge-sale' };
+      return `<span class="badge ${info.cls}">${info.label}</span>`;
+    }).join('');
+  }
+
+  function buildCard(p) {
+    const imagePart = p.image_url
+      ? `<img loading="lazy" src="${p.image_url}" alt="${p.nom}" style="max-height:150px;object-fit:contain;">`
+      : 'Visuel produit';
+
+    const imageCls = p.image_url ? '' : ' placeholder';
+
+    const ficheURL = `produits/rollator-4-roues-standard.html?ref=${encodeURIComponent(p.reference)}`;
+
+    return `
+      <a href="${ficheURL}" class="catalog-card" data-ref="${p.reference}" data-nom="${p.nom.toLowerCase()}" data-cat="${(p.categorie||'').toLowerCase()}">
+        <div class="catalog-card-top">
+          <div class="catalog-badges">${buildBadges(p.badges)}</div>
+        </div>
+
+        <div class="catalog-card-image${imageCls}">${imagePart}</div>
+
+        <div class="catalog-card-body">
+          <h2 class="catalog-card-title">${p.nom}</h2>
+          <div class="catalog-ref">Réf. ${p.reference}</div>
+          <div class="catalog-meta">${p.categorie || ''}</div>
+          <div class="catalog-price">${euro(p.prix_ttc)}</div>
+          ${p.base_lppr ? `<div class="catalog-subprice">LPPR : ${euro(p.base_lppr)}</div>` : ''}
+        </div>
+
+        <div class="catalog-card-footer">
+          <span class="catalog-link">Voir la fiche</span>
+          <span class="catalog-arrow">→</span>
+        </div>
+      </a>`;
+  }
+
+  let allProduits = [];
+
+  function renderFiltered(query) {
+    const q = (query || '').toLowerCase().trim();
+    const grid    = document.getElementById('catalogGrid');
+    const result  = document.getElementById('catalogResult');
+    const empty   = document.getElementById('catalogEmpty');
+
+    /* Retire les anciennes cartes (garde l'élément empty) */
+    Array.from(grid.querySelectorAll('.catalog-card')).forEach(el => el.remove());
+
+    const filtered = q
+      ? allProduits.filter(p =>
+          p.nom.toLowerCase().includes(q) ||
+          p.reference.toLowerCase().includes(q) ||
+          (p.categorie || '').toLowerCase().includes(q)
+        )
+      : allProduits;
+
+    if (!filtered.length) {
+      empty.style.display = 'block';
+      result.textContent = allProduits.length
+        ? '0 résultat pour cette recherche'
+        : 'Catalogue vide';
+      return;
+    }
+
+    empty.style.display = 'none';
+    result.textContent = filtered.length + ' produit' + (filtered.length > 1 ? 's' : '') + ' affiché' + (filtered.length > 1 ? 's' : '');
+    filtered.forEach(p => {
+      grid.insertAdjacentHTML('beforeend', buildCard(p));
+    });
+  }
+
+  async function initCatalogue() {
+    allProduits = await CatalogueDB.getAllProduits();
+    renderFiltered('');
+  }
+
+  /* Barre de recherche existante */
+  document.querySelector('.search input').addEventListener('input', e => {
+    renderFiltered(e.target.value);
+  });
+  document.querySelector('.search button').addEventListener('click', () => {
+    renderFiltered(document.querySelector('.search input').value);
+  });
+
+  initCatalogue();
+  </script>
+
+</body>
+</html>

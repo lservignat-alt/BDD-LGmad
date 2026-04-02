@@ -1,0 +1,15 @@
+# Fichiers sensibles
+.env
+.env.local
+.env*.local
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Fichiers trop lourds pour GitHub
+lgmad-chatbot.zip
+
+# Claude Code
+.claude/

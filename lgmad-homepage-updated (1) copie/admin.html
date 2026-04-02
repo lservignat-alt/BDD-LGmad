@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+    <meta name="description" content="Administration du catalogue LGm@d.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LGm@d – Administration catalogue</title>
+
+  <link rel="stylesheet" href="../styles/common.css">
+  <link rel="stylesheet" href="../styles/common.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --lg-green:#294e46;
+      --lg-green-2:#3a6b61;
+      --lg-green-soft:#e8f3ef;
+      --lg-orange:#e97123;
+      --lg-orange-soft:#fcf1e8;
+      --text:#17212b;
+      --muted:#667085;
+      --border:#e3e9e5;
+      --white:#ffffff;
+      --bg:#f7f8f5;
+      --red:#c0392b;
+      --red-soft:#fdf0ef;
+      --shadow-xs:0 2px 8px rgba(23,33,43,.04);
+      --shadow-soft:0 10px 24px rgba(23,33,43,.05);
+      --radius-xl:28px;
+      --max:1200px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+
+    body{
+      font-family:Inter, Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, #f7f1e8 0%, transparent 24%),
+        linear-gradient(180deg, #f3eee7 0%, #f7f8f5 100%);
+      min-height:100vh;
+    }
+
+    a{color:inherit;text-decoration:none}
+
+    .container{
+      width:min(var(--max), calc(100% - 40px));
+      margin:0 auto;
+    }
+
+    /* ── Topbar ── */
+    .topbar{
+      position:sticky;top:0;z-index:50;
+      background:rgba(255,255,255,.84);
+      border-bottom:1px solid rgba(227,233,229,.9);
+      box-shadow:0 4px 18px rgba(23,33,43,.045);
+      backdrop-filter:blur(14px);
+    }
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:12px 0;
+    }
+    .logo img{height:34px;width:auto;display:block}
+    .topbar-title{
+      font-size:15px;font-weight:800;
+      color:var(--lg-green);
+      display:flex;align-items:center;gap:8px;
+    }
+    .topbar-title span{
+      background:var(--lg-green);color:#fff;
+      font-size:11px;padding:3px 8px;border-radius:99px;
+    }
+    .back-link{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:9px 14px;border-radius:12px;
+      border:1px solid var(--border);background:#fff;
+      box-shadow:var(--shadow-xs);
+      font-size:14px;font-weight:700;color:var(--lg-green);
+    }
+
+    /* ── Layout ── */
+    .page-head{padding:28px 0 18px}
+    .page-head h1{
+      font-size:36px;font-weight:800;
+      color:var(--lg-green);letter-spacing:-.03em;
+      margin-bottom:6px;
+    }
+    .page-head p{font-size:15px;color:var(--muted);line-height:1.5}
+
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px}
+    @media(max-width:800px){.grid-2{grid-template-columns:1fr}}
+
+    /* ── Cards ── */
+    .card{
+      background:rgba(255,255,255,.85);
+      border:1px solid rgba(227,233,229,.92);
+      border-radius:22px;
+      box-shadow:var(--shadow-soft);
+      backdrop-filter:blur(8px);
+      padding:24px;
+    }
+    .card-title{
+      font-size:17px;font-weight:800;color:var(--lg-green);
+      margin-bottom:18px;
+      display:flex;align-items:center;gap:8px;
+    }
+
+    /* ── Stats ── */
+    .stats-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+    .stat-card{
+      flex:1;min-width:140px;
+      background:#fff;border:1px solid var(--border);
+      border-radius:16px;padding:16px 20px;
+      box-shadow:var(--shadow-xs);
+    }
+    .stat-value{font-size:32px;font-weight:800;color:var(--lg-green);line-height:1}
+    .stat-label{font-size:12px;color:var(--muted);margin-top:4px;font-weight:600}
+
+    /* ── Drop zone ── */
+    .drop-zone{
+      border:2px dashed var(--border);
+      border-radius:16px;
+      padding:36px 20px;
+      text-align:center;
+      cursor:pointer;
+      transition:border-color .2s, background .2s;
+      background:#fafcfb;
+    }
+    .drop-zone:hover, .drop-zone.drag-over{
+      border-color:var(--lg-green);
+      background:var(--lg-green-soft);
+    }
+    .drop-zone input{display:none}
+    .drop-icon{font-size:36px;margin-bottom:10px}
+    .drop-text{font-size:15px;font-weight:700;color:var(--lg-green);margin-bottom:4px}
+    .drop-sub{font-size:13px;color:var(--muted)}
+
+    /* ── Boutons ── */
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:11px 20px;border-radius:12px;
+      font-size:14px;font-weight:700;cursor:pointer;border:none;
+      transition:filter .15s, transform .1s;
+    }
+    .btn:hover{filter:brightness(.92);transform:translateY(-1px)}
+    .btn:active{transform:translateY(0)}
+    .btn-primary{background:var(--lg-green);color:#fff}
+    .btn-orange{background:var(--lg-orange);color:#fff}
+    .btn-ghost{background:#fff;color:var(--lg-green);border:1px solid var(--border)}
+    .btn-danger{background:var(--red-soft);color:var(--red);border:1px solid #f0d0cd}
+    .btn-sm{padding:7px 13px;font-size:13px;border-radius:9px}
+    .btn:disabled{opacity:.5;cursor:not-allowed;filter:none;transform:none}
+
+    /* ── Aperçu CSV ── */
+    .preview-header{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:10px;flex-wrap:wrap;margin-bottom:14px;
+    }
+    .preview-count{
+      font-size:13px;color:var(--muted);font-weight:600;
+    }
+    .preview-table-wrap{
+      overflow-x:auto;border-radius:12px;border:1px solid var(--border);
+    }
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    thead th{
+      background:var(--lg-green-soft);color:var(--lg-green);
+      font-weight:800;padding:10px 12px;text-align:left;
+      border-bottom:1px solid #d7e5df;white-space:nowrap;
+    }
+    tbody tr:nth-child(even){background:#fafcfb}
+    tbody td{padding:9px 12px;border-bottom:1px solid #f0f2f0;vertical-align:top}
+    tbody tr:last-child td{border-bottom:none}
+
+    .badge{
+      display:inline-flex;align-items:center;
+      height:22px;padding:0 8px;border-radius:99px;
+      font-size:11px;font-weight:800;letter-spacing:.03em;
+      border:1px solid transparent;white-space:nowrap;
+    }
+    .badge-sale{background:var(--lg-green-soft);color:var(--lg-green);border-color:#d6e6df}
+    .badge-rental{background:var(--lg-orange-soft);color:var(--lg-orange);border-color:#f0dac7}
+    .badge-service{background:#fff6ef;color:#b85f1f;border-color:#f1dcc8}
+
+    /* ── Résultat import ── */
+    .result-box{
+      border-radius:14px;padding:16px 18px;
+      display:flex;align-items:flex-start;gap:14px;
+      margin-top:16px;
+    }
+    .result-box.success{background:#edf7f3;border:1px solid #bde0d3;color:#1a5440}
+    .result-box.warning{background:#fff8ec;border:1px solid #f5d89c;color:#7a4f05}
+    .result-box.error{background:var(--red-soft);border:1px solid #f0ccc8;color:var(--red)}
+    .result-icon{font-size:22px;flex-shrink:0}
+    .result-text{font-size:14px;line-height:1.6}
+
+    /* ── Liste produits ── */
+    .prod-list{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+    .prod-row{
+      display:flex;align-items:center;gap:12px;
+      background:#fff;border:1px solid var(--border);
+      border-radius:12px;padding:10px 14px;
+      font-size:13px;
+    }
+    .prod-row-info{flex:1;min-width:0}
+    .prod-row-name{font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .prod-row-ref{color:var(--muted);font-size:12px}
+    .prod-row-price{font-weight:700;color:var(--lg-green);white-space:nowrap}
+
+    /* ── Format CSV ── */
+    .csv-format{
+      background:#f8faf9;border:1px solid var(--border);
+      border-radius:12px;padding:14px 16px;margin-top:10px;
+    }
+    .csv-format code{
+      display:block;font-family:monospace;font-size:12px;
+      color:var(--lg-green);line-height:1.8;
+      white-space:pre-wrap;word-break:break-all;
+    }
+
+    /* ── Toast ── */
+    #toast{
+      position:fixed;bottom:28px;right:28px;z-index:999;
+      background:var(--lg-green);color:#fff;
+      padding:12px 20px;border-radius:12px;
+      font-size:14px;font-weight:700;
+      box-shadow:0 8px 24px rgba(23,33,43,.18);
+      transform:translateY(20px);opacity:0;
+      transition:all .25s ease;pointer-events:none;
+    }
+    #toast.show{transform:translateY(0);opacity:1}
+
+    /* ── Empty state ── */
+    .empty-list{
+      text-align:center;padding:30px;color:var(--muted);
+      font-size:14px;
+    }
+
+    .separator{height:1px;background:var(--border);margin:18px 0}
+
+    footer{
+      margin-top:40px;padding:24px 0 36px;
+      background:rgba(255,255,255,.72);
+      border-top:1px solid rgba(227,233,229,.92);
+      text-align:center;font-size:13px;color:var(--muted);
+    }
+
+    /* ── Onglets navigation ── */
+    .tabs{
+      display:flex;gap:6px;
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:5px;
+      margin-bottom:22px;
+      width:fit-content;
+      box-shadow:var(--shadow-xs);
+    }
+    .tab-btn{
+      padding:9px 20px;
+      border-radius:11px;
+      border:none;background:transparent;
+      font-size:14px;font-weight:700;
+      color:var(--muted);cursor:pointer;
+      transition:all .18s;
+      white-space:nowrap;
+    }
+    .tab-btn.active{
+      background:var(--lg-green);color:#fff;
+      box-shadow:0 4px 12px rgba(41,78,70,.25);
+    }
+    .tab-panel{display:none}
+    .tab-panel.active{display:block}
+
+    /* ── Formulaire produit ── */
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .form-grid.full{grid-template-columns:1fr}
+    @media(max-width:700px){.form-grid{grid-template-columns:1fr}}
+
+    .form-group{display:flex;flex-direction:column;gap:6px}
+    .form-label{
+      font-size:12px;font-weight:800;
+      color:var(--lg-green);letter-spacing:.04em;text-transform:uppercase;
+    }
+    .form-label span{color:var(--red);margin-left:2px}
+    .form-input, .form-textarea, .form-select{
+      padding:10px 14px;
+      border:1px solid var(--border);
+      border-radius:10px;
+      font-size:14px;font-family:inherit;
+      color:var(--text);
+      background:#fff;
+      transition:border-color .15s, box-shadow .15s;
+      width:100%;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus{
+      outline:none;
+      border-color:var(--lg-green);
+      box-shadow:0 0 0 3px rgba(41,78,70,.1);
+    }
+    .form-textarea{resize:vertical;min-height:80px;line-height:1.5}
+
+    /* Badges checkboxes */
+    .badge-group{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+    .badge-check{display:none}
+    .badge-label{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:7px 12px;border-radius:99px;
+      border:1.5px solid var(--border);
+      font-size:12px;font-weight:700;
+      cursor:pointer;transition:all .15s;
+      user-select:none;
+    }
+    .badge-check:checked + .badge-label{border-width:2px}
+    .badge-check:checked + .badge-label.lbl-vente{
+      background:var(--lg-green-soft);color:var(--lg-green);border-color:var(--lg-green);
+    }
+    .badge-check:checked + .badge-label.lbl-location{
+      background:var(--lg-orange-soft);color:var(--lg-orange);border-color:var(--lg-orange);
+    }
+    .badge-check:checked + .badge-label.lbl-prestataire{
+      background:#f4f7f6;color:#39544d;border-color:#39544d;
+    }
+
+    /* Zone image */
+    .img-drop{
+      border:2px dashed var(--border);border-radius:12px;
+      padding:24px 16px;text-align:center;cursor:pointer;
+      background:#fafcfb;transition:all .2s;position:relative;
+    }
+    .img-drop:hover,.img-drop.drag-over{
+      border-color:var(--lg-green);background:var(--lg-green-soft);
+    }
+    .img-drop input{display:none}
+    .img-preview{
+      max-width:100%;max-height:160px;
+      border-radius:8px;object-fit:contain;
+      display:none;margin:0 auto 10px;
+    }
+    .img-preview.visible{display:block}
+    .img-drop-text{font-size:13px;font-weight:700;color:var(--lg-green)}
+    .img-drop-sub{font-size:12px;color:var(--muted);margin-top:3px}
+    .img-clear{
+      position:absolute;top:8px;right:8px;
+      background:#fff;border:1px solid var(--border);
+      border-radius:8px;padding:4px 8px;
+      font-size:11px;font-weight:700;color:var(--red);
+      cursor:pointer;display:none;
+    }
+    .img-clear.visible{display:block}
+
+    /* Specs & docs dynamiques */
+    .dynamic-list{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+    .dynamic-row{display:flex;gap:8px;align-items:center}
+    .dynamic-row .form-input{flex:1}
+    .btn-icon{
+      width:32px;height:32px;flex-shrink:0;
+      border:1px solid var(--border);background:#fff;
+      border-radius:8px;font-size:16px;cursor:pointer;
+      display:grid;place-items:center;
+      transition:all .15s;
+    }
+    .btn-icon:hover{background:var(--red-soft);border-color:#f0ccc8;color:var(--red)}
+    .btn-add{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:7px 12px;border-radius:9px;
+      border:1.5px dashed var(--border);
+      background:transparent;font-size:13px;font-weight:700;
+      color:var(--lg-green);cursor:pointer;margin-top:4px;
+      transition:all .15s;
+    }
+    .btn-add:hover{border-color:var(--lg-green);background:var(--lg-green-soft)}
+
+    /* Toggle recommandé */
+    .recommande-toggle{
+      display:flex;align-items:center;gap:10px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:1.5px solid var(--border);
+      background:#fff;
+      cursor:pointer;
+      transition:all .15s;
+      width:fit-content;
+      margin-top:2px;
+      user-select:none;
+    }
+    .recommande-toggle:has(input:checked){
+      border-color:#e8a020;
+      background:#fffbf0;
+    }
+    .recommande-check{display:none}
+    .recommande-star{font-size:18px;transition:transform .2s}
+    .recommande-toggle:has(input:checked) .recommande-star{transform:scale(1.2)}
+    .recommande-text{font-size:13px;font-weight:700;color:var(--muted)}
+    .recommande-toggle:has(input:checked) .recommande-text{color:#b07a10}
+
+    /* Badge recommandé dans l'aperçu mini */
+    .badge-recommande{
+      display:inline-flex;align-items:center;gap:4px;
+      height:22px;padding:0 8px;border-radius:99px;
+      font-size:11px;font-weight:800;
+      background:#fffbf0;color:#b07a10;
+      border:1px solid #f0d898;
+    }
+
+    /* Séparateur de section */
+    .form-section{
+      margin-top:20px;padding-top:20px;
+      border-top:1px solid var(--border);
+    }
+    .form-section-title{
+      font-size:13px;font-weight:800;
+      color:var(--muted);letter-spacing:.06em;
+      text-transform:uppercase;margin-bottom:14px;
+    }
+
+    /* Preview card mini */
+    .mini-preview{
+      background:linear-gradient(180deg,#fff 0%,#fcfcfb 100%);
+      border:1px solid var(--border);border-radius:16px;
+      overflow:hidden;box-shadow:var(--shadow-xs);
+      max-width:260px;
+    }
+    .mini-preview-img{
+      height:140px;display:flex;align-items:center;
+      justify-content:center;background:#f6fbf8;
+      border-bottom:1px solid #eef2f4;color:var(--muted);
+      font-size:13px;font-weight:600;
+    }
+    .mini-preview-img img{max-height:120px;max-width:100%;object-fit:contain}
+    .mini-preview-body{padding:12px}
+    .mini-preview-title{font-size:15px;font-weight:800;color:#123127;margin-bottom:4px}
+    .mini-preview-ref{font-size:12px;color:var(--muted);margin-bottom:6px}
+    .mini-preview-price{font-size:20px;font-weight:800;color:var(--lg-green)}
+
+    /* Edit mode */
+    .prod-row .btn-edit{
+      background:var(--lg-green-soft);border:1px solid #c6ddd7;
+      color:var(--lg-green);
+    }
+    .prod-row .btn-edit:hover{background:var(--lg-green);color:#fff}
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="logo">
+        <a href="index.html"><img src="images/LGmad-logo.png" alt="LGm@d"></a>
+      </div>
+      <div class="topbar-title">
+        Administration catalogue <span>Admin</span>
+      </div>
+      <a href="catalogue.html" class="back-link">← Voir le catalogue</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="page-head">
+      <h1>Administration</h1>
+      <p>Gérez votre catalogue produits : importez un fichier CSV, consultez et supprimez les produits enregistrés.</p>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-value" id="statTotal">—</div>
+        <div class="stat-label">Produits en base</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statDernier">—</div>
+        <div class="stat-label">Dernier import</div>
+      </div>
+    </div>
+
+    <!-- ── Onglets ── -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="import">📥 Import CSV</button>
+      <button class="tab-btn" data-tab="create">✏️ Créer un produit</button>
+      <button class="tab-btn" data-tab="list">📦 Produits en base</button>
+    </div>
+
+    <!-- ═══ PANEL : IMPORT CSV ═══ -->
+    <div class="tab-panel active" id="panel-import">
+    <div class="grid-2">
+
+      <!-- Import CSV -->
+      <div class="card">
+        <div class="card-title">📥 Import CSV</div>
+
+        <!-- Drop zone -->
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="csvInput" accept=".csv,text/csv">
+          <div class="drop-icon">📄</div>
+          <div class="drop-text">Déposez votre fichier CSV ici</div>
+          <div class="drop-sub">ou cliquez pour sélectionner</div>
+        </div>
+
+        <!-- Format attendu -->
+        <div style="margin-top:14px">
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">FORMAT ATTENDU (en-tête 1ʳᵉ ligne) :</div>
+          <div class="csv-format">
+            <code>reference|nom|prix_ttc|base_lppr|code_lppr|categorie|badges|image_url|description|points_forts|expert|specs|documents|recommande</code>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6">
+            • <strong>badges</strong> : valeurs séparées par <code>/</code> — ex : <code>vente/prestataire</code><br>
+            • <strong>specs</strong> : paires <code>Libellé:Valeur</code> séparées par <code>|</code> — ex : <code>Poids:9.8 kg|Hauteur:79–100 cm</code><br>
+            • <strong>documents</strong> : paires <code>Nom:URL</code> séparées par <code>|</code> — ex : <code>Fiche technique:https://...</code><br>
+            • <strong>image_url</strong> : URL ou chemin relatif (optionnel)<br>
+            • <strong>recommande</strong> : <code>oui</code> pour afficher dans la section Produits recommandés de l'accueil<br>
+            • Encodage UTF-8, séparateur <strong>|</strong> (pipe), pas besoin de guillemets
+          </div>
+
+          <div style="margin-top:12px">
+            <button class="btn btn-ghost btn-sm" id="btnDownloadSample">⬇ Télécharger un exemple CSV</button>
+          </div>
+        </div>
+
+        <!-- Aperçu -->
+        <div id="previewSection" style="display:none;margin-top:20px">
+          <div class="separator"></div>
+          <div class="preview-header">
+            <div class="card-title" style="margin:0">Aperçu — <span id="previewCount"></span></div>
+            <button class="btn btn-ghost btn-sm" id="btnClearFile">✕ Changer de fichier</button>
+          </div>
+          <div class="preview-table-wrap">
+            <table id="previewTable">
+              <thead id="previewHead"></thead>
+              <tbody id="previewBody"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primary" id="btnImport">✅ Importer dans la base</button>
+          </div>
+        </div>
+
+        <!-- Résultat -->
+        <div id="importResult" style="display:none"></div>
+      </div>
+
+    </div><!-- /grid-2 -->
+    </div><!-- /panel-import -->
+
+    <!-- ═══ PANEL : CRÉER UN PRODUIT ═══ -->
+    <div class="tab-panel" id="panel-create">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+          <div class="card-title" style="margin:0" id="formTitle">✏️ Nouveau produit</div>
+          <button class="btn btn-ghost btn-sm" id="btnResetForm">↺ Réinitialiser</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start">
+
+          <!-- Formulaire -->
+          <div>
+            <!-- Identité -->
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Référence <span>*</span></label>
+                <input class="form-input" id="f-reference" placeholder="ex : ROLL4STD" autocomplete="off">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nom du produit <span>*</span></label>
+                <input class="form-input" id="f-nom" placeholder="ex : Rollator 4 roues standard">
+              </div>
+            </div>
+
+            <!-- Prix -->
+            <div class="form-grid" style="margin-top:14px">
+              <div class="form-group">
+                <label class="form-label">Prix public TTC (€) <span>*</span></label>
+                <input class="form-input" id="f-prix" type="number" step="0.01" min="0" placeholder="ex : 83.81">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Base LPPR (€)</label>
+                <input class="form-input" id="f-lppr" type="number" step="0.01" min="0" placeholder="ex : 53.81">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Code LPPR</label>
+                <input class="form-input" id="f-code-lppr" placeholder="ex : 6257266">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Catégorie / Parcours</label>
+                <input class="form-input" id="f-categorie" placeholder="ex : Aide à la marche">
+              </div>
+            </div>
+
+            <!-- Badges -->
+            <div class="form-group" style="margin-top:14px">
+              <label class="form-label">Badges</label>
+              <div class="badge-group">
+                <input class="badge-check" type="checkbox" id="b-vente" value="vente">
+                <label class="badge-label lbl-vente" for="b-vente">🛒 Vente</label>
+
+                <input class="badge-check" type="checkbox" id="b-location" value="location">
+                <label class="badge-label lbl-location" for="b-location">📦 Location</label>
+
+                <input class="badge-check" type="checkbox" id="b-prestataire" value="prestataire">
+                <label class="badge-label lbl-prestataire" for="b-prestataire">🤝 Prestataire</label>
+              </div>
+            </div>
+
+            <!-- Mise en avant -->
+            <div class="form-group" style="margin-top:14px">
+              <label class="form-label">Mise en avant</label>
+              <label class="recommande-toggle">
+                <input class="recommande-check" type="checkbox" id="b-recommande">
+                <span class="recommande-star">⭐</span>
+                <span class="recommande-text">Afficher dans «&nbsp;Produits recommandés&nbsp;» sur l'accueil</span>
+              </label>
+            </div>
+
+            <!-- Description -->
+            <div class="form-section">
+              <div class="form-section-title">📝 Textes</div>
+              <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea class="form-textarea" id="f-description" rows="3" placeholder="Description commerciale du produit…"></textarea>
+              </div>
+              <div class="form-group" style="margin-top:12px">
+                <label class="form-label">Points forts</label>
+                <textarea class="form-textarea" id="f-points" rows="2" placeholder="Points forts séparés par des points ou retours à la ligne…"></textarea>
+              </div>
+              <div class="form-group" style="margin-top:12px">
+                <label class="form-label">Le mot de l'expert</label>
+                <textarea class="form-textarea" id="f-expert" rows="2" placeholder="Conseil expert, indication clinique…"></textarea>
+              </div>
+            </div>
+
+            <!-- Caractéristiques techniques -->
+            <div class="form-section">
+              <div class="form-section-title">⚙️ Caractéristiques techniques</div>
+              <div class="dynamic-list" id="specs-list"></div>
+              <button class="btn-add" id="btn-add-spec">+ Ajouter une caractéristique</button>
+            </div>
+
+            <!-- Documents -->
+            <div class="form-section">
+              <div class="form-section-title">📄 Documents</div>
+              <div class="dynamic-list" id="docs-list"></div>
+              <button class="btn-add" id="btn-add-doc">+ Ajouter un document</button>
+            </div>
+
+            <!-- Bouton submit -->
+            <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-primary" id="btnSaveProduit" style="font-size:15px;padding:13px 28px">
+                💾 Enregistrer le produit
+              </button>
+              <button class="btn btn-ghost" id="btnCancelEdit" style="display:none">Annuler</button>
+            </div>
+
+            <div id="formResult" style="margin-top:14px"></div>
+          </div>
+
+          <!-- Aperçu live -->
+          <div>
+            <div style="font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px">Aperçu carte catalogue</div>
+
+            <!-- Image upload -->
+            <div class="img-drop" id="imgDrop">
+              <input type="file" id="imgInput" accept="image/*">
+              <img loading="lazy" class="img-preview" id="imgPreview" alt="Aperçu image">
+              <button class="img-clear" id="imgClear">✕</button>
+              <div class="drop-icon" id="imgDropIcon">🖼️</div>
+              <div class="img-drop-text" id="imgDropText">Déposer ou cliquer</div>
+              <div class="img-drop-sub">JPG, PNG, WEBP — max 2 Mo</div>
+            </div>
+
+            <div class="mini-preview" style="margin-top:14px">
+              <div class="mini-preview-img" id="previewImgBox">
+                <span>Visuel produit</span>
+              </div>
+              <div class="mini-preview-body">
+                <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px" id="previewBadges"></div>
+                <div class="mini-preview-title" id="previewNom">Nom du produit</div>
+                <div class="mini-preview-ref" id="previewRef">Réf. —</div>
+                <div class="mini-preview-price" id="previewPrix">—</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /panel-create -->
+
+    <!-- ═══ PANEL : PRODUITS EN BASE ═══ -->
+    <div class="tab-panel" id="panel-list">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+          <div class="card-title" style="margin:0">📦 Produits en base</div>
+          <button class="btn btn-danger btn-sm" id="btnClearAll">🗑 Tout supprimer</button>
+        </div>
+        <div id="prodList"><div class="empty-list">Aucun produit.</div></div>
+      </div>
+    </div><!-- /panel-list -->
+
+  </main>
+
+  <footer>Administration LGm@d — données stockées localement dans votre navigateur</footer>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <script src="scripts/catalogue-db.js"></script>
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  /* ================================================================= */
+  /*  Admin — logique complète                                          */
+  /* ================================================================= */
+
+  let parsedRows  = [];   // lignes lues depuis le CSV (avant import)
+  let parsedHeaders = [];
+
+  /* ── Utilitaires ── */
+  function euro(v){ return Number(v).toFixed(2).replace('.',',')+' €' }
+
+  function showToast(msg, color = '#294e46') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.background = color;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  const BADGE_MAP = {
+    vente:'badge-sale', location:'badge-rental', prestataire:'badge-service'
+  };
+
+  function badgeHTML(b){
+    const cls = BADGE_MAP[b.toLowerCase()] || 'badge-sale';
+    return `<span class="badge ${cls}">${b}</span>`;
+  }
+
+  window.deleteProd = async (ref) => {
+    if (!confirm(`Supprimer le produit "${ref}" ?`)) return;
+    await CatalogueDB.deleteProduit(ref);
+    showToast('Produit supprimé.', '#c0392b');
+    await refreshUI();
+  };
+
+  /* ── Drop zone ── */
+  const dropZone  = document.getElementById('dropZone');
+  const csvInput  = document.getElementById('csvInput');
+
+  dropZone.addEventListener('click', () => csvInput.click());
+
+  dropZone.addEventListener('dragover', e => {
+    e.preventDefault(); dropZone.classList.add('drag-over');
+  });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file) handleFile(file);
+  });
+
+  csvInput.addEventListener('change', () => {
+    if (csvInput.files[0]) handleFile(csvInput.files[0]);
+  });
+
+  /* ── Lecture & aperçu ── */
+  function handleFile(file) {
+    if (!file.name.toLowerCase().endsWith('.csv')) {
+      showToast('Format non supporté — utilisez un fichier .csv', '#c0392b');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = e => parseAndPreview(e.target.result);
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  function parseCSVPreview(text) {
+    const lines = text.replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n');
+    const result = [];
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      const cols = [];
+      let cur = '', inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i], nx = line[i+1];
+        if (inQ) {
+          if (ch==='"'&&nx==='"'){cur+='"';i++}
+          else if(ch==='"'){inQ=false}
+          else{cur+=ch}
+        } else {
+          if(ch==='"'){inQ=true}
+          else if(ch==='|'){cols.push(cur.trim());cur=''}
+          else{cur+=ch}
+        }
+      }
+      cols.push(cur.trim());
+      result.push(cols);
+    }
+    return result;
+  }
+
+  function parseAndPreview(text) {
+    const rows = parseCSVPreview(text);
+    if (rows.length < 2) {
+      showToast('CSV vide ou mal formaté.', '#c0392b'); return;
+    }
+
+    parsedHeaders = rows[0];
+    parsedRows    = rows.slice(1);
+
+    /* En-tête table */
+    document.getElementById('previewHead').innerHTML =
+      '<tr>' + parsedHeaders.map(h => `<th>${h}</th>`).join('') + '<th></th></tr>';
+
+    /* Corps (max 8 lignes en aperçu) */
+    const preview = parsedRows.slice(0, 8);
+    document.getElementById('previewBody').innerHTML =
+      preview.map((row, i) =>
+        '<tr>' +
+        parsedHeaders.map((_, ci) => {
+          const val = row[ci] || '';
+          /* Badges : colonne qui contient vente/location/prestataire */
+          if (parsedHeaders[ci].toLowerCase().includes('badge')) {
+            return '<td>' + val.split(/[,;|/]/).map(b=>b.trim()).filter(Boolean).map(badgeHTML).join(' ') + '</td>';
+          }
+          return `<td>${val}</td>`;
+        }).join('') +
+        '<td></td></tr>'
+      ).join('');
+
+    document.getElementById('previewCount').textContent =
+      parsedRows.length + ' ligne' + (parsedRows.length>1?'s':'');
+    document.getElementById('previewSection').style.display = 'block';
+    document.getElementById('importResult').style.display   = 'none';
+    dropZone.style.display = 'none';
+  }
+
+  /* ── Changer de fichier ── */
+  document.getElementById('btnClearFile').addEventListener('click', () => {
+    csvInput.value      = '';
+    parsedRows          = [];
+    parsedHeaders       = [];
+    document.getElementById('previewSection').style.display = 'none';
+    document.getElementById('importResult').style.display   = 'none';
+    dropZone.style.display = 'block';
+  });
+
+  /* ── Import effectif ── */
+  document.getElementById('btnImport').addEventListener('click', async () => {
+    const btn = document.getElementById('btnImport');
+    btn.disabled = true;
+    btn.textContent = 'Import en cours…';
+
+    /* Reconstruit le CSV à partir des lignes parsées */
+    const csvText = [parsedHeaders, ...parsedRows]
+      .map(row => row.map(c => String(c)).join('|'))
+      .join('\n');
+
+    const result = await CatalogueDB.importCSV(csvText);
+    btn.disabled = false;
+    btn.textContent = '✅ Importer dans la base';
+
+    const resultBox = document.getElementById('importResult');
+    resultBox.style.display = 'block';
+
+    if (!result.errors.length) {
+      resultBox.innerHTML = `
+        <div class="result-box success">
+          <div class="result-icon">✅</div>
+          <div class="result-text">
+            <strong>Import réussi !</strong><br>
+            ${result.inserted} produit(s) ajouté(s) · ${result.updated} mis à jour.
+          </div>
+        </div>`;
+      showToast(`${result.inserted + result.updated} produit(s) importé(s) !`);
+    } else {
+      const hasSuccess = result.inserted + result.updated > 0;
+      resultBox.innerHTML = `
+        <div class="result-box ${hasSuccess ? 'warning' : 'error'}">
+          <div class="result-icon">${hasSuccess ? '⚠️' : '❌'}</div>
+          <div class="result-text">
+            ${hasSuccess ? `<strong>${result.inserted} ajouté(s), ${result.updated} mis à jour.</strong><br>` : ''}
+            <strong>${result.errors.length} erreur(s) :</strong><br>
+            ${result.errors.map(e => '• ' + e).join('<br>')}
+          </div>
+        </div>`;
+    }
+
+    await refreshUI();
+  });
+
+  /* ── Tout supprimer ── */
+  document.getElementById('btnClearAll').addEventListener('click', async () => {
+    const n = await CatalogueDB.countProduits();
+    if (!n) { showToast('La base est déjà vide.', '#667085'); return; }
+    if (!confirm(`Supprimer les ${n} produit(s) de la base ? Cette action est irréversible.`)) return;
+    await CatalogueDB.clearAllProduits();
+    showToast('Base vidée.', '#c0392b');
+    await refreshUI();
+  });
+
+  /* ── Télécharger exemple CSV ── */
+  document.getElementById('btnDownloadSample').addEventListener('click', () => {
+    const header = `reference|nom|prix_ttc|base_lppr|code_lppr|categorie|badges|image_url|description|points_forts|expert|specs|documents|recommande`;
+
+    const row1 = [
+      'ROLL4STD',
+      'Rollator 4 roues standard',
+      '83.81',
+      '53.81',
+      '6257266',
+      'Aide a la marche',
+      'vente/prestataire',
+      '',
+      'Une aide au deplacement pratique et securisante. Ce rollator permet de maintenir autonomie de marche.',
+      'Siege et panier integres. Porte-canne inclus. Poignees ergonomiques reglables. Freinage securise.',
+      'Les rollators a quatre roues offrent un deplacement plus fluide et confortable.',
+      'Hauteur reglable:79 a 100 cm|Dimensions:67 x 61 cm|Poids:9.8 kg|Poids utilisateur max:130 kg',
+      'Fiche technique:https://example.com/fiche-roll4std|Documentation:https://example.com/doc-roll4std',
+      'oui',
+    ].join('|');
+
+    const row2 = [
+      'CANN001',
+      'Canne reglable aluminium',
+      '24.90',
+      '18.50',
+      '',
+      'Aide a la marche',
+      'vente',
+      '',
+      'Canne legere et reglable en hauteur, ideale pour un soutien quotidien a la marche.',
+      'Legerete aluminium. Reglage rapide. Embout antiderapant.',
+      'Privilegier une canne cote oppose a la douleur pour un appui optimal.',
+      'Hauteur reglable:70 a 95 cm|Poids:400 g|Charge max:100 kg',
+      '',
+      '',
+    ].join('|');
+
+    const row3 = [
+      'FAU001',
+      'Fauteuil roulant manuel standard',
+      '390.00',
+      '280.00',
+      '1250862',
+      'Fauteuils',
+      'vente/location',
+      '',
+      'Fauteuil roulant manuel robuste adapte a un usage interieur et exterieur au quotidien.',
+      'Structure acier robuste. Accoudoirs et repose-pieds amovibles. Pliable pour le transport.',
+      'Verifier la largeur de assise et le poids du patient avant la prescription.',
+      'Largeur assise:45 cm|Hauteur assise:50 cm|Poids:14 kg|Charge max:120 kg',
+      'Fiche de prescription:https://example.com/fiche-fau001',
+      'oui',
+    ].join('|');
+
+    const sample = [header, row1, row2, row3].join('\n');
+
+    const blob = new Blob(['\uFEFF' + sample], {type:'text/csv;charset=utf-8;'});
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url; a.download = 'exemple-catalogue-lgmad.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  /* ── Init ── */
+  refreshUI();
+
+  /* ================================================================= */
+  /*  Onglets                                                            */
+  /* ================================================================= */
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'list') refreshUI();
+    });
+  });
+
+  /* ================================================================= */
+  /*  Formulaire création / édition produit                             */
+  /* ================================================================= */
+
+  let editingRef  = null;   // null = création, sinon référence en édition
+  let imageBase64 = '';     // image encodée en base64
+
+  /* ── Aperçu live ── */
+  function updatePreview(){
+    const nom  = document.getElementById('f-nom').value.trim() || 'Nom du produit';
+    const ref  = document.getElementById('f-reference').value.trim() || '—';
+    const prix = parseFloat(document.getElementById('f-prix').value) || null;
+
+    document.getElementById('previewNom').textContent  = nom;
+    document.getElementById('previewRef').textContent  = 'Réf. ' + ref;
+    document.getElementById('previewPrix').textContent = prix ? euro(prix) : '—';
+
+    /* Badges */
+    const badges = ['vente','location','prestataire']
+      .filter(b => document.getElementById('b-'+b).checked);
+    const BADGE_LABELS = {vente:'Vente', location:'Location', prestataire:'Prestataire'};
+    const BADGE_CLS    = {vente:'badge-sale', location:'badge-rental', prestataire:'badge-service'};
+    document.getElementById('previewBadges').innerHTML = badges
+      .map(b => `<span class="badge ${BADGE_CLS[b]}">${BADGE_LABELS[b]}</span>`)
+      .join('');
+
+    /* Image */
+    const imgBox = document.getElementById('previewImgBox');
+    if (imageBase64) {
+      imgBox.innerHTML = `<img loading="lazy" src="${imageBase64}" style="max-height:120px;max-width:100%;object-fit:contain">`;
+    } else {
+      imgBox.innerHTML = '<span>Visuel produit</span>';
+    }
+  }
+
+  ['f-nom','f-reference','f-prix'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updatePreview);
+  });
+  ['vente','location','prestataire'].forEach(b => {
+    document.getElementById('b-'+b).addEventListener('change', updatePreview);
+  });
+  document.getElementById('b-recommande').addEventListener('change', updatePreview);
+
+  /* ── Upload image ── */
+  const imgDrop    = document.getElementById('imgDrop');
+  const imgInput   = document.getElementById('imgInput');
+  const imgPreview = document.getElementById('imgPreview');
+  const imgClear   = document.getElementById('imgClear');
+
+  imgDrop.addEventListener('click', e => {
+    if (e.target === imgClear) return;
+    imgInput.click();
+  });
+  imgDrop.addEventListener('dragover', e => { e.preventDefault(); imgDrop.classList.add('drag-over'); });
+  imgDrop.addEventListener('dragleave', () => imgDrop.classList.remove('drag-over'));
+  imgDrop.addEventListener('drop', e => {
+    e.preventDefault(); imgDrop.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file) loadImage(file);
+  });
+  imgInput.addEventListener('change', () => { if (imgInput.files[0]) loadImage(imgInput.files[0]); });
+
+  function loadImage(file){
+    if (file.size > 2 * 1024 * 1024) {
+      showToast('Image trop lourde (max 2 Mo)', '#c0392b'); return;
+    }
+    if (!file.type.startsWith('image/')) {
+      showToast('Format non supporté', '#c0392b'); return;
+    }
+    const reader = new FileReader();
+    reader.onload = e => {
+      imageBase64 = e.target.result;
+      imgPreview.src = imageBase64;
+      imgPreview.classList.add('visible');
+      imgClear.classList.add('visible');
+      document.getElementById('imgDropIcon').style.display = 'none';
+      document.getElementById('imgDropText').style.display = 'none';
+      updatePreview();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  imgClear.addEventListener('click', e => {
+    e.stopPropagation();
+    imageBase64 = '';
+    imgPreview.src = '';
+    imgPreview.classList.remove('visible');
+    imgClear.classList.remove('visible');
+    document.getElementById('imgDropIcon').style.display = '';
+    document.getElementById('imgDropText').style.display = '';
+    imgInput.value = '';
+    updatePreview();
+  });
+
+  /* ── Specs dynamiques ── */
+  function addSpecRow(label='', valeur=''){
+    const row = document.createElement('div');
+    row.className = 'dynamic-row';
+    row.innerHTML = `
+      <input class="form-input spec-label" placeholder="Libellé (ex: Poids)" value="${label}">
+      <input class="form-input spec-val"   placeholder="Valeur (ex: 9,8 kg)"  value="${valeur}">
+      <button class="btn-icon remove-row" title="Supprimer">×</button>`;
+    row.querySelector('.remove-row').addEventListener('click', () => row.remove());
+    document.getElementById('specs-list').appendChild(row);
+  }
+
+  document.getElementById('btn-add-spec').addEventListener('click', () => addSpecRow());
+
+  /* ── Documents dynamiques ── */
+  function addDocRow(label='', url=''){
+    const row = document.createElement('div');
+    row.className = 'dynamic-row';
+    row.innerHTML = `
+      <input class="form-input doc-label" placeholder="Nom (ex: Fiche technique)" value="${label}" style="flex:0 0 180px">
+      <input class="form-input doc-url"   placeholder="URL ou chemin" value="${url}">
+      <button class="btn-icon remove-row" title="Supprimer">×</button>`;
+    row.querySelector('.remove-row').addEventListener('click', () => row.remove());
+    document.getElementById('docs-list').appendChild(row);
+  }
+
+  document.getElementById('btn-add-doc').addEventListener('click', () => addDocRow());
+
+  /* ── Lire le formulaire ── */
+  function readForm(){
+    const specs = Array.from(document.querySelectorAll('#specs-list .dynamic-row'))
+      .map(row => ({
+        label : row.querySelector('.spec-label').value.trim(),
+        valeur: row.querySelector('.spec-val').value.trim(),
+      }))
+      .filter(s => s.label && s.valeur);
+
+    const documents = Array.from(document.querySelectorAll('#docs-list .dynamic-row'))
+      .map(row => ({
+        label: row.querySelector('.doc-label').value.trim(),
+        url  : row.querySelector('.doc-url').value.trim(),
+      }))
+      .filter(d => d.label);
+
+    const badges = ['vente','location','prestataire']
+      .filter(b => document.getElementById('b-'+b).checked);
+
+    return {
+      reference  : document.getElementById('f-reference').value.trim(),
+      nom        : document.getElementById('f-nom').value.trim(),
+      prix_ttc   : parseFloat(document.getElementById('f-prix').value) || 0,
+      base_lppr  : parseFloat(document.getElementById('f-lppr').value) || 0,
+      code_lppr  : document.getElementById('f-code-lppr').value.trim(),
+      categorie  : document.getElementById('f-categorie').value.trim(),
+      badges,
+      image_url  : imageBase64 || '',
+      description: document.getElementById('f-description').value.trim(),
+      points_forts: document.getElementById('f-points').value.trim(),
+      expert     : document.getElementById('f-expert').value.trim(),
+      specs,
+      documents,
+      recommande : document.getElementById('b-recommande').checked,
+      imported_at: new Date().toISOString(),
+    };
+  }
+
+  /* ── Enregistrer ── */
+  document.getElementById('btnSaveProduit').addEventListener('click', async () => {
+    const produit = readForm();
+    const resultBox = document.getElementById('formResult');
+
+    if (!produit.reference) {
+      resultBox.innerHTML = '<div class="result-box error"><div class="result-icon">❌</div><div class="result-text">La référence est obligatoire.</div></div>';
+      return;
+    }
+    if (!produit.nom) {
+      resultBox.innerHTML = '<div class="result-box error"><div class="result-icon">❌</div><div class="result-text">Le nom est obligatoire.</div></div>';
+      return;
+    }
+
+    await CatalogueDB.upsertProduit(produit);
+
+    const isEdit = editingRef !== null;
+    resultBox.innerHTML = `<div class="result-box success">
+      <div class="result-icon">✅</div>
+      <div class="result-text"><strong>Produit ${isEdit ? 'mis à jour' : 'créé'} !</strong><br>${produit.nom} (${produit.reference})</div>
+    </div>`;
+
+    showToast(isEdit ? 'Produit mis à jour !' : 'Produit créé !');
+    resetForm();
+    await refreshUI();
+  });
+
+  /* ── Réinitialiser / annuler édition ── */
+  function resetForm(){
+    editingRef = null;
+    document.getElementById('f-reference').value  = '';
+    document.getElementById('f-nom').value        = '';
+    document.getElementById('f-prix').value       = '';
+    document.getElementById('f-lppr').value       = '';
+    document.getElementById('f-code-lppr').value  = '';
+    document.getElementById('f-categorie').value  = '';
+    document.getElementById('f-description').value= '';
+    document.getElementById('f-points').value     = '';
+    document.getElementById('f-expert').value     = '';
+    ['vente','location','prestataire'].forEach(b => document.getElementById('b-'+b).checked = false);
+    document.getElementById('b-recommande').checked = false;
+    document.getElementById('specs-list').innerHTML = '';
+    document.getElementById('docs-list').innerHTML  = '';
+    imgClear.click();
+    document.getElementById('formTitle').textContent     = '✏️ Nouveau produit';
+    document.getElementById('f-reference').removeAttribute('readonly');
+    document.getElementById('btnCancelEdit').style.display = 'none';
+    document.getElementById('formResult').innerHTML = '';
+    updatePreview();
+  }
+
+  document.getElementById('btnResetForm').addEventListener('click', resetForm);
+  document.getElementById('btnCancelEdit').addEventListener('click', () => {
+    resetForm();
+  });
+
+  /* ── Éditer un produit existant ── */
+  window.editProd = async (ref) => {
+    const p = await CatalogueDB.getProduit(ref);
+    if (!p) return;
+
+    editingRef = ref;
+
+    document.getElementById('f-reference').value   = p.reference;
+    document.getElementById('f-reference').setAttribute('readonly', true);
+    document.getElementById('f-nom').value         = p.nom;
+    document.getElementById('f-prix').value        = p.prix_ttc;
+    document.getElementById('f-lppr').value        = p.base_lppr;
+    document.getElementById('f-code-lppr').value   = p.code_lppr  || '';
+    document.getElementById('f-categorie').value   = p.categorie  || '';
+    document.getElementById('f-description').value = p.description|| '';
+    document.getElementById('f-points').value      = p.points_forts||'';
+    document.getElementById('f-expert').value      = p.expert     || '';
+
+    ['vente','location','prestataire'].forEach(b => {
+      document.getElementById('b-'+b).checked = (p.badges||[]).includes(b);
+    });
+    document.getElementById('b-recommande').checked = !!p.recommande;
+
+    /* Specs */
+    document.getElementById('specs-list').innerHTML = '';
+    (p.specs||[]).forEach(s => addSpecRow(s.label, s.valeur));
+
+    /* Docs */
+    document.getElementById('docs-list').innerHTML = '';
+    (p.documents||[]).forEach(d => addDocRow(d.label, d.url));
+
+    /* Image */
+    if (p.image_url) {
+      imageBase64 = p.image_url;
+      imgPreview.src = imageBase64;
+      imgPreview.classList.add('visible');
+      imgClear.classList.add('visible');
+      document.getElementById('imgDropIcon').style.display = 'none';
+      document.getElementById('imgDropText').style.display = 'none';
+    }
+
+    document.getElementById('formTitle').textContent = '✏️ Modifier : ' + p.nom;
+    document.getElementById('btnCancelEdit').style.display = 'inline-flex';
+
+    /* Switcher vers l'onglet création */
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelector('[data-tab="create"]').classList.add('active');
+    document.getElementById('panel-create').classList.add('active');
+
+    updatePreview();
+    document.getElementById('f-nom').focus();
+    window.scrollTo({top:0, behavior:'smooth'});
+  };
+
+  /* ── Mise à jour liste produits avec bouton éditer ── */
+  async function refreshUI() {
+    const all = await CatalogueDB.getAllProduits();
+
+    document.getElementById('statTotal').textContent = all.length;
+
+    const dates = all.map(p => p.imported_at).filter(Boolean).sort();
+    if (dates.length) {
+      const d = new Date(dates[dates.length-1]);
+      document.getElementById('statDernier').textContent =
+        d.toLocaleDateString('fr-FR', {day:'2-digit',month:'2-digit',year:'numeric'})
+        + ' ' + d.toLocaleTimeString('fr-FR', {hour:'2-digit',minute:'2-digit'});
+    } else {
+      document.getElementById('statDernier').textContent = '—';
+    }
+
+    const container = document.getElementById('prodList');
+    if (!all.length) {
+      container.innerHTML = '<div class="empty-list">Aucun produit enregistré.</div>';
+      return;
+    }
+
+    container.innerHTML = '<div class="prod-list">' +
+      all.map(p => `
+        <div class="prod-row">
+          ${p.image_url
+            ? `<img loading="lazy" src="${p.image_url}" style="width:40px;height:40px;object-fit:contain;border-radius:8px;border:1px solid var(--border);flex-shrink:0">`
+            : `<div style="width:40px;height:40px;border-radius:8px;border:1px solid var(--border);background:#f6fbf8;display:grid;place-items:center;font-size:18px;flex-shrink:0">📦</div>`
+          }
+          <div class="prod-row-info">
+            <div class="prod-row-name">
+              ${p.recommande ? '<span style="color:#c99010;margin-right:4px" title="Produit recommandé">⭐</span>' : ''}${p.nom}
+            </div>
+            <div class="prod-row-ref">Réf. ${p.reference}${p.categorie ? ' · '+p.categorie : ''}</div>
+          </div>
+          <div class="prod-row-price">${euro(p.prix_ttc)}</div>
+          <button class="btn btn-sm btn-edit" onclick="editProd('${p.reference}')">✏️ Modifier</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteProd('${p.reference}')">🗑</button>
+        </div>`
+      ).join('') +
+    '</div>';
+  }
+
+}); // DOMContentLoaded
+  </script>
+
+</body>
+</html>

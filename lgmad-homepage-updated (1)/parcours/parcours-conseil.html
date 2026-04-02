@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="description" content="Parcours conseil LGm@d — accompagnement et orientation pour le maintien à domicile.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LGm@d – Parcours conseil</title>
+
+  <link rel="stylesheet" href="../../styles/common.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --lg-green:#294e46;
+      --lg-green-2:#3a6b61;
+      --lg-green-3:#456f65;
+      --lg-green-soft:#e8f3ef;
+      --lg-green-block:#edf4f1;
+      --lg-green-tint:#f6fbf8;
+
+      --lg-orange:#e97123;
+      --lg-orange-2:#c85f18;
+      --lg-orange-soft:#fcf1e8;
+      --lg-orange-block:#fff2e9;
+
+      --text:#17212b;
+      --muted:#667085;
+      --border:#e3e9e5;
+      --white:#ffffff;
+
+      --page-top:#f3eee7;
+      --page-bottom:#f7f8f5;
+
+      --shadow-xs:0 2px 8px rgba(23,33,43,.04);
+      --shadow-soft:0 10px 24px rgba(23,33,43,.05);
+      --shadow:0 16px 38px rgba(23,33,43,.08);
+      --shadow-strong:0 24px 60px rgba(23,33,43,.12);
+
+      --max:1500px;
+      --radius-xl:28px;
+      --radius-lg:22px;
+      --radius-md:18px;
+      --radius-sm:14px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+
+    body{
+      margin:0;
+      font-family:Inter, Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, #f7f1e8 0%, transparent 24%),
+        radial-gradient(circle at right 12% top 10%, rgba(233,113,35,.05) 0%, transparent 18%),
+        linear-gradient(180deg, var(--page-top) 0%, var(--page-bottom) 100%);
+    }
+
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;cursor:pointer}
+    img{max-width:100%;display:block}
+
+    .container{
+      width:min(var(--max), calc(100% - 40px));
+      margin:0 auto;
+    }
+
+    /* HEADER */
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:60;
+      background:rgba(255,255,255,.84);
+      border-bottom:1px solid rgba(227,233,229,.9);
+      box-shadow:0 4px 18px rgba(23,33,43,.045);
+      backdrop-filter:blur(14px);
+    }
+
+    .topbar-inner{
+      display:grid;
+      grid-template-columns:160px 1fr auto;
+      gap:14px;
+      align-items:center;
+      padding:10px 0;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+    }
+
+    .logo a{
+      display:inline-flex;
+      align-items:center;
+    }
+
+    .logo img{
+      height:34px;
+      width:auto;
+    }
+
+    .search{
+      display:flex;
+      align-items:center;
+      min-height:46px;
+      border-radius:14px;
+      background:rgba(255,255,255,.94);
+      border:1px solid var(--border);
+      box-shadow:var(--shadow-xs);
+      overflow:hidden;
+    }
+
+    .search input{
+      flex:1;
+      border:none;
+      outline:none;
+      background:transparent;
+      padding:0 16px;
+      font-size:15px;
+      color:var(--text);
+    }
+
+    .search input::placeholder{
+      color:#7e8a94;
+    }
+
+    .search button{
+      border:none;
+      background:transparent;
+      padding:0 16px;
+      color:var(--lg-green);
+      font-size:17px;
+    }
+
+    .user-zone{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      white-space:nowrap;
+      font-size:14px;
+    }
+
+    .user-name{
+      font-weight:600;
+      color:#42515c;
+    }
+
+    .header-icon{
+      position:relative;
+      width:39px;
+      height:39px;
+      display:grid;
+      place-items:center;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background:#fff;
+      color:var(--lg-green);
+      box-shadow:var(--shadow-xs);
+      transition:.18s ease;
+      font-size:16px;
+    }
+
+    .header-icon:hover{
+      transform:translateY(-1px);
+      box-shadow:0 8px 16px rgba(23,33,43,.07);
+    }
+
+    .icon-badge{
+      position:absolute;
+      top:-4px;
+      right:-4px;
+      min-width:18px;
+      height:18px;
+      padding:0 4px;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      background:#d93025;
+      color:#fff;
+      font-size:11px;
+      font-weight:800;
+      line-height:1;
+      border:2px solid #fff;
+    }
+
+    .user-chip{
+      width:34px;
+      height:34px;
+      display:grid;
+      place-items:center;
+      border-radius:11px;
+      background:linear-gradient(180deg, #ffffff 0%, #f5f8f6 100%);
+      border:1px solid var(--border);
+      color:var(--lg-green);
+      font-weight:800;
+      box-shadow:var(--shadow-xs);
+    }
+
+    /* NAV */
+
+    .nav{
+      background:rgba(255,255,255,.72);
+      border-bottom:1px solid rgba(227,233,229,.88);
+      backdrop-filter:blur(10px);
+    }
+
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:11px 0;
+      flex-wrap:wrap;
+    }
+
+    .menu{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .menu a{
+      display:inline-flex;
+      align-items:center;
+      padding:9px 13px;
+      border-radius:11px;
+      font-size:15px;
+      font-weight:650;
+      color:var(--text);
+      transition:.18s ease;
+      border:none;
+      background:transparent;
+    }
+
+    .menu a:hover{
+      background:#f5f7f7;
+    }
+
+    .menu a.active{
+      background:linear-gradient(180deg, #edf6f2 0%, #e5f1ec 100%);
+      color:var(--lg-green);
+      box-shadow:inset 0 0 0 1px rgba(41,78,70,.06);
+    }
+
+    .mode-switch{
+      display:inline-flex;
+      padding:4px;
+      gap:4px;
+      border-radius:16px;
+      background:linear-gradient(180deg, #f3f6f5 0%, #edf2f0 100%);
+      border:1px solid #d8e1de;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+    }
+
+    .mode-btn{
+      border:none;
+      background:transparent;
+      color:#56676d;
+      padding:9px 15px;
+      border-radius:12px;
+      min-width:178px;
+      text-align:left;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:2px;
+      transition:.18s ease;
+    }
+
+    .mode-btn:hover{
+      background:rgba(41,78,70,.05);
+    }
+
+    .mode-btn.active{
+      background:linear-gradient(180deg, #315a51 0%, #294e46 100%);
+      color:#fff;
+      box-shadow:0 10px 20px rgba(41,78,70,.18);
+    }
+
+    .mode-title{
+      font-size:13px;
+      font-weight:800;
+      line-height:1.2;
+    }
+
+    .mode-sub{
+      font-size:11px;
+      font-weight:600;
+      line-height:1.2;
+      opacity:.95;
+    }
+
+    /* PAGE */
+
+    .section{
+      padding:14px 0;
+    }
+
+    .page-head{
+      margin-top:4px;
+      padding:28px 28px 22px;
+      border-radius:26px;
+      background:linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.66) 100%);
+      border:1px solid rgba(227,233,229,.92);
+      box-shadow:var(--shadow-soft);
+      backdrop-filter:blur(8px);
+    }
+
+    .breadcrumb{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-bottom:12px;
+      font-size:13px;
+      font-weight:700;
+      color:#6b7a84;
+    }
+
+    .breadcrumb a{
+      color:#5d6b75;
+    }
+
+    .breadcrumb a:hover{
+      color:var(--lg-green);
+    }
+
+    .page-head h1{
+      margin:0 0 10px;
+      font-size:42px;
+      line-height:1.04;
+      letter-spacing:-.03em;
+      color:var(--lg-green);
+    }
+
+    .page-head p{
+      margin:0;
+      max-width:760px;
+      font-size:16px;
+      line-height:1.5;
+      color:#53636e;
+    }
+
+    /* PARCOURS */
+
+    .pathways-section{
+      border-radius:28px;
+      padding:26px 24px 24px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.78) 0%, rgba(255,255,255,.60) 100%);
+      border:1px solid rgba(227,233,229,.92);
+      box-shadow:0 16px 34px rgba(23,33,43,.06);
+      backdrop-filter:blur(9px);
+    }
+
+    .pathways-block{
+      border-radius:22px;
+      padding:18px;
+      margin-top:14px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .pathways-block:first-child{
+      margin-top:0;
+    }
+
+    .pathways-block::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:linear-gradient(180deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 22%);
+    }
+
+    .pathways-block.mad{
+      background:linear-gradient(180deg, #edf5f1 0%, #e8f1ed 100%);
+      border:1px solid #dbe6e0;
+    }
+
+    .pathways-block.pro{
+      background:linear-gradient(180deg, #fff3ea 0%, #ffefe4 100%);
+      border:1px solid #f0ddcf;
+    }
+
+    .pathways-block-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:8px;
+      flex-wrap:wrap;
+      position:relative;
+      z-index:1;
+    }
+
+    .pathways-block-title{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+
+    .pathways-block-title h2{
+      margin:0;
+      font-size:24px;
+      line-height:1.2;
+      letter-spacing:-.01em;
+    }
+
+    .pathways-block-title.mad h2{color:var(--lg-green)}
+    .pathways-block-title.pro h2{color:#8f4d1f}
+
+    .pathways-block-line{
+      flex:1;
+      min-width:120px;
+      height:1px;
+      background:rgba(23,33,43,.08);
+    }
+
+    .pathways-block-sub{
+      margin:0 0 14px;
+      font-size:15px;
+      line-height:1.42;
+      color:#586772;
+      position:relative;
+      z-index:1;
+    }
+
+    .pathways-label{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:42px;
+      height:28px;
+      padding:0 11px;
+      border-radius:9px;
+      color:#fff;
+      font-size:14px;
+      font-weight:800;
+      letter-spacing:-.01em;
+    }
+
+    .pathways-label.mad{background:#7f9f92}
+    .pathways-label.pro{background:var(--lg-orange)}
+
+    .pathways-icon{
+      width:32px;
+      height:32px;
+      flex:0 0 auto;
+    }
+
+    .pathways-icon.mad{color:var(--lg-green)}
+    .pathways-icon.pro{color:var(--lg-orange)}
+
+    .pathways-icon svg{
+      width:100%;
+      height:100%;
+      display:block;
+      stroke:currentColor;
+      fill:none;
+      stroke-width:1.8;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+
+    .pathways-grid{
+      display:grid;
+      gap:14px;
+      position:relative;
+      z-index:1;
+      grid-template-columns:repeat(3, 1fr);
+    }
+
+    .path-card{
+      position:relative;
+      display:grid;
+      grid-template-columns:90px 1fr 40px;
+      gap:14px;
+      align-items:center;
+      min-height:140px;
+      padding:12px;
+      border-radius:18px;
+      overflow:hidden;
+      transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .path-card:hover{
+      transform:translateY(-3px);
+      box-shadow:0 16px 28px rgba(23,33,43,.08);
+    }
+
+    .path-card.mad{
+      background:linear-gradient(180deg, #fbfdfc 0%, #ffffff 100%);
+      border:1px solid #dce6e1;
+      box-shadow:0 10px 20px rgba(23,33,43,.045);
+    }
+
+    .path-card.pro{
+      background:linear-gradient(180deg, #fffaf6 0%, #ffffff 100%);
+      border:1px solid #eedccf;
+      box-shadow:0 10px 20px rgba(23,33,43,.045);
+    }
+
+    .path-card.pro::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:4px;
+      background:var(--lg-orange);
+    }
+
+    .path-card-media{
+      width:90px;
+      height:90px;
+      border-radius:17px;
+      overflow:hidden;
+      background:#eef3f1;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);
+    }
+
+    .path-card.pro .path-card-media{
+      background:#fff1e8;
+    }
+
+    .path-card-media img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center;
+      transition:transform .28s ease;
+    }
+
+    .path-card:hover .path-card-media img{
+      transform:scale(1.05);
+    }
+
+    .path-card-body{
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:6px;
+      padding-right:2px;
+    }
+
+    .path-card-top{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .path-card-badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      height:26px;
+      padding:0 9px;
+      border-radius:8px;
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:.04em;
+      color:#fff;
+      text-transform:uppercase;
+      line-height:1;
+    }
+
+    .path-card-badge.pro{
+      background:var(--lg-orange);
+      box-shadow:0 4px 10px rgba(233,113,35,.16);
+    }
+
+    .path-card-title{
+      margin:0;
+      font-size:18px;
+      line-height:1.14;
+      letter-spacing:-.01em;
+      font-weight:800;
+    }
+
+    .path-card.mad .path-card-title{color:var(--lg-green)}
+    .path-card.pro .path-card-title{color:#8f4d1f}
+
+    .path-card-text{
+      margin:0;
+      font-size:14px;
+      line-height:1.42;
+      color:#4f5d68;
+      max-width:95%;
+    }
+
+    .path-card-arrow{
+      width:34px;
+      height:34px;
+      justify-self:end;
+      display:grid;
+      place-items:center;
+      border-radius:11px;
+      border:1px solid transparent;
+      font-size:17px;
+      font-weight:800;
+      transition:transform .18s ease;
+    }
+
+    .path-card:hover .path-card-arrow{
+      transform:translateX(3px);
+    }
+
+    .path-card.mad .path-card-arrow{
+      color:#7aa087;
+      background:#edf5f1;
+      border-color:#dbe8e1;
+    }
+
+    .path-card.pro .path-card-arrow{
+      color:var(--lg-orange);
+      background:#fff3ea;
+      border-color:#f2dac7;
+    }
+
+    /* CTA AUTONOMIE */
+
+    .next-step{
+      padding:22px;
+      border-radius:24px;
+      background:linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.68) 100%);
+      border:1px solid rgba(227,233,229,.92);
+      box-shadow:var(--shadow-soft);
+      backdrop-filter:blur(8px);
+    }
+
+    .next-step-card{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding:22px 24px;
+      border-radius:20px;
+      background:linear-gradient(180deg, #fcf6ef 0%, #ffffff 100%);
+      border:1px solid #f0dfcf;
+      box-shadow:0 12px 24px rgba(23,33,43,.05);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+
+    .next-step-card:hover{
+      transform:translateY(-2px);
+      box-shadow:0 18px 30px rgba(23,33,43,.08);
+    }
+
+    .next-step-copy{
+      max-width:760px;
+    }
+
+    .next-step-kicker{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      height:28px;
+      padding:0 10px;
+      border-radius:9px;
+      background:var(--lg-orange);
+      color:#fff;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      margin-bottom:10px;
+    }
+
+    .next-step h3{
+      margin:0 0 6px;
+      font-size:28px;
+      line-height:1.1;
+      letter-spacing:-.02em;
+      color:#8f4d1f;
+    }
+
+    .next-step p{
+      margin:0;
+      font-size:15px;
+      line-height:1.48;
+      color:#5b6872;
+    }
+
+    .next-step-arrow{
+      flex:0 0 auto;
+      width:46px;
+      height:46px;
+      display:grid;
+      place-items:center;
+      border-radius:14px;
+      background:#fff3ea;
+      border:1px solid #f2dac7;
+      color:var(--lg-orange);
+      font-size:20px;
+      font-weight:800;
+    }
+
+    footer{
+      margin-top:14px;
+      padding:28px 0 42px;
+      background:rgba(255,255,255,.72);
+      border-top:1px solid rgba(227,233,229,.92);
+      text-align:center;
+      font-size:14px;
+      color:var(--muted);
+      backdrop-filter:blur(8px);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width:1180px){
+      .pathways-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+
+    @media (max-width:900px){
+      .topbar-inner{grid-template-columns:1fr}
+      .user-zone{justify-content:flex-start;flex-wrap:wrap}
+      .page-head h1{font-size:36px}
+      .next-step-card{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+    }
+
+    @media (max-width:760px){
+      .container{
+        width:min(var(--max), calc(100% - 24px));
+      }
+
+      .pathways-grid{
+        grid-template-columns:1fr;
+      }
+
+      .nav-inner{
+        align-items:flex-start;
+        flex-direction:column;
+      }
+
+      .user-name{
+        display:none;
+      }
+
+      .mode-btn{
+        min-width:150px;
+      }
+
+      .logo img{
+        height:30px;
+      }
+
+      .page-head{
+        padding:22px 16px 18px;
+      }
+
+      .page-head h1{
+        font-size:30px;
+      }
+
+      .page-head p{
+        font-size:15px;
+      }
+
+      .pathways-section{
+        padding:18px 14px 16px;
+      }
+
+      .pathways-block{
+        padding:14px;
+      }
+
+      .pathways-block-line{
+        display:none;
+      }
+
+      .path-card{
+        grid-template-columns:76px 1fr 32px;
+        gap:12px;
+        min-height:124px;
+        padding:11px;
+      }
+
+      .path-card-media{
+        width:76px;
+        height:76px;
+        border-radius:15px;
+      }
+
+      .path-card-title{
+        font-size:17px;
+      }
+
+      .path-card-text{
+        font-size:13px;
+      }
+
+      .path-card-arrow{
+        width:30px;
+        height:30px;
+        border-radius:10px;
+        font-size:15px;
+      }
+
+      .next-step{
+        padding:14px;
+      }
+
+      .next-step-card{
+        padding:18px 16px;
+      }
+
+      .next-step h3{
+        font-size:22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="logo">
+        <a href="../index.html">
+          <img src="../images/LGmad-logo.png" alt="LGm@d">
+        </a>
+      </div>
+
+      <div class="search">
+        <input type="text" placeholder="Rechercher un produit, une pathologie, une solution" />
+        <button aria-label="Rechercher">🔍</button>
+      </div>
+
+      <div class="user-zone">
+        <button class="header-icon" aria-label="Messagerie">
+          ✉
+          <span class="icon-badge">3</span>
+        </button>
+
+        <button class="header-icon" aria-label="Panier conseil">
+          🛒
+          <span class="icon-badge">12</span>
+        </button>
+
+        <span class="user-name">Pharmacie Aprium Sud Médical</span>
+        <div class="user-chip">LC</div>
+
+        <button class="header-icon" aria-label="Déconnexion">⎋</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="menu">
+        <a href="../index.html">Accueil</a>
+        <a href="#">Catalogue</a>
+        <a href="#">Documentation</a>
+        <a href="parcours-conseil.html" class="active">Parcours conseil</a>
+      </div>
+
+      <div class="mode-switch" aria-label="Changer de mode">
+        <button class="mode-btn active">
+          <span class="mode-title">🟢 Mode comptoir</span>
+          <span class="mode-sub">prix publics TTC</span>
+        </button>
+
+        <button class="mode-btn">
+          <span class="mode-title">⚙️ Mode gestion</span>
+          <span class="mode-sub">suivi &amp; commandes HT</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="section">
+      <div class="page-head">
+        <div class="breadcrumb">
+          <a href="../index.html">Accueil</a>
+          <span>›</span>
+          <span>Parcours conseil</span>
+        </div>
+        <h1>Démarrer un parcours conseil</h1>
+        <p>Choisissez une entrée métier pour orienter rapidement le conseil selon le besoin du patient ou du professionnel de santé.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="pathways-section">
+        <div class="pathways-block mad">
+          <div class="pathways-block-head">
+            <div class="pathways-block-title mad">
+              <span class="pathways-icon mad" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 10.5 12 3l9 7.5"></path>
+                  <path d="M5 9.5V20h14V9.5"></path>
+                  <path d="M9 20v-5h6v5"></path>
+                  <path d="M7.5 12.5c.9-1.8 2.4-2.7 4.5-2.7s3.6.9 4.5 2.7"></path>
+                </svg>
+              </span>
+              <h2>Parcours conseil</h2>
+              <span class="pathways-label mad">MAD</span>
+            </div>
+            <div class="pathways-block-line"></div>
+          </div>
+
+          <p class="pathways-block-sub">Parcours utilisés pour accompagner les patients au comptoir.</p>
+
+          <div class="pathways-grid">
+            <a href="parcours-aide-marche.html" class="path-card mad">
+              <div class="path-card-media">
+                <img src="../images/parcours-marche.png" alt="Aide à la marche">
+              </div>
+              <div class="path-card-body">
+                <h3 class="path-card-title">Aide à la marche</h3>
+                <p class="path-card-text">Choisir l’aide adaptée selon l’autonomie.</p>
+              </div>
+              <div class="path-card-arrow">→</div>
+            </a>
+
+            <a href="parcours-chambre.html" class="path-card mad">
+              <div class="path-card-media">
+                <img src="../images/parcours-chambre.png" alt="La chambre">
+              </div>
+              <div class="path-card-body">
+                <h3 class="path-card-title">La chambre</h3>
+                <p class="path-card-text">Faciliter le lever et améliorer le confort.</p>
+              </div>
+              <div class="path-card-arrow">→</div>
+            </a>
+
+            <a href="parcours-fauteuils.html" class="path-card mad">
+              <div class="path-card-media">
+                <img src="../images/parcours-fauteuils.png" alt="Fauteuils roulants">
+              </div>
+              <div class="path-card-body">
+                <h3 class="path-card-title">Fauteuils roulants</h3>
+                <p class="path-card-text">Trouver la solution de mobilité adaptée.</p>
+              </div>
+              <div class="path-card-arrow">→</div>
+            </a>
+
+            <a href="parcours-salledebain.html" class="path-card mad">
+              <div class="path-card-media">
+                <img src="../images/parcours-salle-de-bain.png" alt="Salle de bain">
+              </div>
+              <div class="path-card-body">
+                <h3 class="path-card-title">Salle de bain</h3>
+                <p class="path-card-text">Sécuriser les usages et prévenir les chutes.</p>
+              </div>
+              <div class="path-card-arrow">→</div>
+            </a>
+
+            <a href="parcours-toilettes.html" class="path-card mad">
+              <div class="path-card-media">
+                <img src="../images/parcours-toilettes.png" alt="Toilettes">
+              </div>
+              <div class="path-card-body">
+                <h3 class="path-card-title">Toilettes</h3>
+                <p class="path-card-text">Faciliter les transferts au quotidien.</p>
+              </div>
+              <div class="path-card-arrow">→</div>
+            </a>
+
+            <a href="parcours-aides-techniques.html" class="path-card mad">
+              <div class="path-card-media">
+                <img src="../images/parcours-aides-techniques.png" alt="Aides techniques">
+              </div>
+              <div class="path-card-body">
+                <h3 class="path-card-title">Aides techniques</h3>
+                <p class="path-card-text">Simplifier les gestes de la vie quotidienne.</p>
+              </div>
+              <div class="path-card-arrow">→</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="pathways-block pro">
+          <div class="pathways-block-head">
+            <div class="pathways-block-title pro">
+              <span class="pathways-icon pro" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M8 11c1.1 0 2-.9 2-2S9.1 7 8 7 6 7.9 6 9s.9 2 2 2Z"></path>
+                  <path d="M16 11c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2Z"></path>
+                  <path d="M2.5 17c1.4-2.3 3.3-3.5 5.5-3.5 1.8 0 3.2.7 4.3 2"></path>
+                  <path d="M21.5 17c-1.4-2.3-3.3-3.5-5.5-3.5-1.8 0-3.2.7-4.3 2"></path>
+                  <path d="M9.5 14.5 12 17l2.5-2.5"></path>
+                </svg>
+              </span>
+              <h2>Parcours conseil</h2>
+              <span class="pathways-label pro">PRO</span>
+            </div>
+            <div class="pathways-block-line"></div>
+          </div>
+
+          <p class="pathways-block-sub">Solutions dédiées aux professionnels de santé.</p>
+
+          <div class="pathways-grid">
+            <a href="#" class="path-card pro">
+              <div class="path-card-media">
+                <img src="../images/pro-soins-domicile.png" alt="Soins à domicile">
+              </div>
+              <div class="path-card-body">
+                <div class="path-card-top">
+                  <span class="path-card-badge pro">PRO</span>
+                  <h3 class="path-card-title">Soins à domicile</h3>
+                </div>
+                <p class="path-card-text">Faciliter la prise en charge et proposer les équipements utiles sur le terrain.</p>
+              </div>
+              <div class="path-card-arrow">→</div>
+            </a>
+
+            <a href="#" class="path-card pro">
+              <div class="path-card-media">
+                <img src="../images/pro-reeducation.png" alt="Rééducation">
+              </div>
+              <div class="path-card-body">
+                <div class="path-card-top">
+                  <span class="path-card-badge pro">PRO</span>
+                  <h3 class="path-card-title">Rééducation</h3>
+                </div>
+                <p class="path-card-text">Une offre claire pour accompagner les besoins des kinés et de la rééducation.</p>
+              </div>
+              <div class="path-card-arrow">→</div>
+            </a>
+
+            <a href="#" class="path-card pro">
+              <div class="path-card-media">
+                <img src="../images/pro-cabinet-medical.png" alt="Cabinet médical">
+              </div>
+              <div class="path-card-body">
+                <div class="path-card-top">
+                  <span class="path-card-badge pro">PRO</span>
+                  <h3 class="path-card-title">Cabinet médical</h3>
+                </div>
+                <p class="path-card-text">Les indispensables pour structurer l’équipement et les usages du cabinet.</p>
+              </div>
+              <div class="path-card-arrow">→</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="next-step">
+        <a href="../questionnaire-autonomie/" class="next-step-card">
+          <div class="next-step-copy">
+            <span class="next-step-kicker">Autonomie</span>
+            <h3>Vous ne savez pas par où commencer ?</h3>
+            <p>Utilisez le questionnaire autonomie pour qualifier rapidement la situation fonctionnelle et orienter ensuite le conseil vers le bon parcours.</p>
+          </div>
+          <div class="next-step-arrow">→</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Prototype homepage LGm@d — page parcours conseil
+  </footer>
+</body>
+</html>

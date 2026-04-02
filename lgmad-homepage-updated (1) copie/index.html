@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="description" content="LGm@d — Plateforme conseil en matériel médical et aides techniques pour le maintien à domicile. Catalogue produits, parcours patients et outils de gestion.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LGm@d – Homepage</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/homepage.css">
+</head>
+<body>
+  <div class="page-ribbon" aria-hidden="true">
+    <svg id="waves-bg" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;">
+      <circle cx="320" cy="350" r="150"  fill="none" stroke="#e97123" stroke-width="1"   opacity="0.09"/>
+      <circle cx="320" cy="350" r="240"  fill="none" stroke="#456f65" stroke-width="1.5" opacity="0.10"/>
+      <circle cx="320" cy="350" r="350"  fill="none" stroke="#e97123" stroke-width="1"   opacity="0.07"/>
+      <circle cx="320" cy="350" r="480"  fill="none" stroke="#294e46" stroke-width="2"   opacity="0.06"/>
+      <circle cx="320" cy="350" r="630"  fill="none" stroke="#6f9488" stroke-width="1"   opacity="0.05"/>
+      <circle cx="320" cy="350" r="800"  fill="none" stroke="#e97123" stroke-width="1.5" opacity="0.04"/>
+      <circle cx="320" cy="350" r="990"  fill="none" stroke="#456f65" stroke-width="1"   opacity="0.03"/>
+      <circle cx="320" cy="350" r="1200" fill="none" stroke="#294e46" stroke-width="2"   opacity="0.025"/>
+    </svg>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="logo">
+        <a href="index.html">
+          <img src="images/LGmad-logo.png" alt="logo">
+        </a>
+      </div>
+
+      <div class="search">
+        <input type="text" placeholder="Rechercher un produit, une pathologie, une solution" />
+        <button aria-label="Rechercher">🔍</button>
+      </div>
+
+      <div class="user-zone">
+        <button class="header-icon" aria-label="Messagerie">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span class="icon-badge">3</span>
+        </button>
+
+        <button class="header-icon" aria-label="Panier conseil">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="icon-badge">12</span>
+        </button>
+
+        <span class="user-name">Pharmacie Aprium Sud Médical</span>
+        <div class="user-chip">LC</div>
+        <a href="admin.html" class="header-icon admin-link" aria-label="Administration catalogue" title="Administration catalogue">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+        </a>
+        <button class="header-icon" aria-label="Déconnexion">⎋</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <div class="container nav-inner">
+      <span class="nav-gestion-label" aria-hidden="true">Mode gestion</span>
+      <div class="menu">
+        <a href="index.html" class="active">Accueil</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="bientot-disponible.html">Documentation</a>
+      </div>
+
+      <div class="mode-switch" id="modeSwitch" aria-label="Changer de mode">
+        <span class="mode-slider" aria-hidden="true"></span>
+
+        <button class="mode-btn active" id="btnComptoir" type="button" title="Passer en mode comptoir">
+          <span class="mode-btn-icon" aria-hidden="true">●</span>
+          <span class="mode-btn-text">
+            <span class="mode-btn-label">Mode comptoir</span>
+            <span class="mode-btn-sub">prix publics TTC</span>
+          </span>
+        </button>
+
+        <button class="mode-btn" id="btnGestion" type="button" title="Passer en mode gestion">
+          <span class="mode-btn-icon" aria-hidden="true">●</span>
+          <span class="mode-btn-text">
+            <span class="mode-btn-label">Mode gestion</span>
+            <span class="mode-btn-sub">suivi &amp; commandes HT</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div id="viewComptoir">
+      <section class="section hero">
+        <div class="hero-shell">
+          <div class="hero-grid">
+
+            <div class="hero-copy">
+              <h1>Le réflexe MAD pour la pharmacie</h1>
+              <p>Conseillez, orientez et accédez aux bonnes solutions MAD.</p>
+
+              <div class="hero-actions-grid">
+                <a href="questionnaire-autonomie/" class="hero-action-card autonomy">
+                  <span class="hero-card-bar"></span>
+                  <span class="hero-action-title">Questionnaire<br>autonomie</span>
+                  <span class="hero-action-text">Qualifier rapidement la situation.</span>
+                </a>
+                <a href="parcours/parcours-conseil.html" class="hero-action-card advice">
+                  <span class="hero-card-bar"></span>
+                  <span class="hero-action-title">Parcours<br>conseil</span>
+                  <span class="hero-action-text">Guider selon la situation du patient.</span>
+                </a>
+                <a href="catalogue.html" class="hero-action-card catalog">
+                  <span class="hero-card-bar"></span>
+                  <span class="hero-action-title">Catalogue<br>produits</span>
+                  <span class="hero-action-text">Accéder aux solutions par usage.</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-ia">
+              <div class="hero-ia-header">
+                <svg class="hero-ia-waves-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle class="hero-ia-wave-a" cx="68" cy="50%" r="44" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/>
+                  <circle class="hero-ia-wave-b" cx="68" cy="50%" r="44" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1"/>
+                  <circle class="hero-ia-wave-c" cx="68" cy="50%" r="44" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1"/>
+                </svg>
+
+                <div class="hero-ia-avatar-wrap">
+                  <img src="images/hellia.png" alt="Hellia, conseillère MAD IA" class="hero-ia-photo" />
+                  <span class="hero-ia-status"></span>
+                </div>
+
+                <div class="hero-ia-identity">
+                  <div class="hero-ia-name-row">
+                    <p class="hero-ia-name">Hellia</p>
+                    <span class="hero-ia-badge">IA · bêta</span>
+                  </div>
+                  <p class="hero-ia-sub">Votre conseillère MAD · en ligne</p>
+                  <div class="hero-ia-bubble">Comment puis-je vous conseiller ?</div>
+                </div>
+              </div>
+
+              <div class="hero-ia-actions">
+                <div class="hero-ia-option-row">
+                  <input type="text" placeholder="Posez votre question…" aria-label="Question à Hellia" />
+                  <button class="hero-ia-send-btn" aria-label="Envoyer">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="22" y1="2" x2="11" y2="13"/>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="hero-ia-or">
+                  <span></span><p>ou</p><span></span>
+                </div>
+
+                <a href="questionnaire-autonomie/" class="hero-ia-quiz-row">
+                  <p>Lancer un questionnaire personnalisé</p>
+                  <span class="hero-ia-quiz-btn" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="22" y1="2" x2="11" y2="13"/>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="section pathways-wrap">
+        <div class="pathways-section">
+
+          <div class="pathways-block mad">
+            <div class="pathways-block-head">
+              <div class="pathways-block-title mad">
+                <span class="pathways-label mad">MAD</span>
+                <h3>Parcours conseil MAD</h3>
+              </div>
+              <div class="pathways-block-line"></div>
+            </div>
+
+            <p class="pathways-block-sub">Parcours utilisés pour accompagner les patients au comptoir.</p>
+
+            <div class="pathways-grid mad">
+              <a href="parcours/parcours-aide-marche.html" class="path-card mad">
+                <div class="path-card-media">
+                  <img src="images/parcours-marche.png" alt="Parcours marche" loading="lazy" decoding="async">
+                </div>
+                <div class="path-card-body">
+                  <h4 class="path-card-title">Aide à la marche</h4>
+                  <p class="path-card-text">Choisir l'aide adaptée selon l'autonomie.</p>
+                </div>
+                <div class="path-card-arrow">→</div>
+              </a>
+
+              <a href="parcours/parcours-chambre.html" class="path-card mad">
+                <div class="path-card-media">
+                  <img src="images/parcours-chambre.png" alt="Parcours chambre" loading="lazy" decoding="async">
+                </div>
+                <div class="path-card-body">
+                  <h4 class="path-card-title">La chambre</h4>
+                  <p class="path-card-text">Faciliter le lever et améliorer le confort.</p>
+                </div>
+                <div class="path-card-arrow">→</div>
+              </a>
+
+              <a href="parcours/parcours-fauteuils.html" class="path-card mad">
+                <div class="path-card-media">
+                  <img src="images/parcours-fauteuils.png" alt="Parcours fauteuils roulants" loading="lazy" decoding="async">
+                </div>
+                <div class="path-card-body">
+                  <h4 class="path-card-title">Fauteuils roulants</h4>
+                  <p class="path-card-text">Trouver la solution de mobilité adaptée.</p>
+                </div>
+                <div class="path-card-arrow">→</div>
+              </a>
+
+              <a href="parcours/parcours-salle-de-bain.html" class="path-card mad">
+                <div class="path-card-media">
+                  <img src="images/parcours-salle-de-bain.png" alt="Parcours salle de bain" loading="lazy" decoding="async">
+                </div>
+                <div class="path-card-body">
+                  <h4 class="path-card-title">Salle de bain</h4>
+                  <p class="path-card-text">Sécuriser les usages et prévenir les chutes.</p>
+                </div>
+                <div class="path-card-arrow">→</div>
+              </a>
+
+              <a href="parcours/parcours-toilettes.html" class="path-card mad">
+                <div class="path-card-media">
+                  <img src="images/parcours-toilettes.png" alt="Parcours toilettes" loading="lazy" decoding="async">
+                </div>
+                <div class="path-card-body">
+                  <h4 class="path-card-title">Toilettes</h4>
+                  <p class="path-card-text">Faciliter les transferts au quotidien.</p>
+                </div>
+                <div class="path-card-arrow">→</div>
+              </a>
+
+              <a href="parcours/parcours-aides-techniques.html" class="path-card mad">
+                <div class="path-card-media">
+                  <img src="images/parcours-aides-techniques.png" alt="Parcours aides techniques" loading="lazy" decoding="async">
+                </div>
+                <div class="path-card-body">
+                  <h4 class="path-card-title">Aides techniques</h4>
+                  <p class="path-card-text">Simplifier les gestes de la vie quotidienne.</p>
+                </div>
+                <div class="path-card-arrow">→</div>
+              </a>
+            </div>
+          </div>
+
+          <div class="pathways-block pro">
+            <div class="pathways-block-head">
+              <div class="pathways-block-title pro">
+                <span class="pathways-label pro">PRO</span>
+                <h3>Parcours conseil PRO</h3>
+              </div>
+              <div class="pathways-block-line"></div>
+            </div>
+
+            <p class="pathways-block-sub">Solutions dédiées aux professionnels de santé.</p>
+
+            <div class="pathways-grid pro">
+              <a href="bientot-disponible.html" class="path-card pro">
+                <div class="path-card-media">
+                  <img src="images/pro-soins-domicile.png" alt="Parcours soins à domicile" loading="lazy" decoding="async">
+                </div>
+                <div class="path-card-body">
+                  <div class="path-card-top">
+                    <span class="path-card-badge pro">PRO</span>
+                    <h4 class="path-card-title">Soins à domicile</h4>
+                  </div>
+                  <p class="path-card-text">Faciliter la prise en charge et proposer les équipements utiles sur le terrain.</p>
+                </div>
+                <div class="path-card-arrow">→</div>
+              </a>
+
+              <a href="bientot-disponible.html" class="path-card pro">
+                <div class="path-card-media">
+                  <img src="images/pro-reeducation.png" alt="Parcours rééducation" loading="lazy" decoding="async">
+                </div>
+                <div class="path-card-body">
+                  <div class="path-card-top">
+                    <span class="path-card-badge pro">PRO</span>
+                    <h4 class="path-card-title">Rééducation</h4>
+                  </div>
+                  <p class="path-card-text">Une offre claire pour accompagner les besoins des kinés et de la rééducation.</p>
+                </div>
+                <div class="path-card-arrow">→</div>
+              </a>
+
+              <a href="bientot-disponible.html" class="path-card pro">
+                <div class="path-card-media">
+                  <img src="images/pro-cabinet-medical.png" alt="Parcours cabinet médical" loading="lazy" decoding="async">
+                </div>
+                <div class="path-card-body">
+                  <div class="path-card-top">
+                    <span class="path-card-badge pro">PRO</span>
+                    <h4 class="path-card-title">Cabinet médical</h4>
+                  </div>
+                  <p class="path-card-text">Les indispensables pour structurer l'équipement et les usages du cabinet.</p>
+                </div>
+                <div class="path-card-arrow">→</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section lazy-section">
+        <div class="section-panel alt">
+          <div class="section-head">
+            <div>
+              <h3>Produits recommandés</h3>
+              <p>Bloc dynamique connecté ensuite à la base articles avec affichage prix public TTC.</p>
+            </div>
+          </div>
+
+          <div class="products-grid" id="recommandes-grid">
+            <!-- Chargement dynamique depuis IndexedDB -->
+            <div class="recommandes-loading" id="recommandes-loading" style="grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--muted);font-size:14px">
+              Chargement des produits…
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section lazy-section">
+        <div class="section-panel">
+          <div class="section-head">
+            <div>
+              <h3>Les outils LGm@d</h3>
+              <p>Des raccourcis métier pour aider au conseil et à la vente.</p>
+            </div>
+          </div>
+
+          <div class="tools-grid">
+            <div class="tool-card">
+              <h4>Questionnaires autonomie</h4>
+              <p>Qualifier les besoins et orienter l'échange avec méthode.</p>
+            </div>
+            <div class="tool-card">
+              <h4>Parcours conseils</h4>
+              <p>Proposer les bons produits selon l'usage, le niveau d'autonomie et le contexte.</p>
+            </div>
+            <div class="tool-card">
+              <h4>Guides autonomie</h4>
+              <p>Accéder à des contenus utiles pour accompagner le patient et son entourage.</p>
+            </div>
+            <div class="tool-card">
+              <h4>Contenus patient</h4>
+              <p>Retrouver des supports simples à utiliser dans l'échange au comptoir.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section lazy-section">
+        <div class="section-panel alt">
+          <div class="section-head">
+            <div>
+              <h3>Les conseils d'experts LGm@d</h3>
+              <p>Une sélection de contenus pédagogiques pour soutenir l'échange au comptoir.</p>
+            </div>
+          </div>
+
+          <div class="tools-grid">
+            <div class="tool-card">
+              <h4>Prévention chute</h4>
+              <p>Repères simples pour sécuriser le domicile et proposer les bonnes aides techniques.</p>
+            </div>
+            <div class="tool-card">
+              <h4>Autonomie salle de bain</h4>
+              <p>Produits et conseils pour faciliter les gestes du quotidien.</p>
+            </div>
+            <div class="tool-card">
+              <h4>Mobilité</h4>
+              <p>Comment choisir une aide à la marche adaptée au profil du patient.</p>
+            </div>
+            <div class="tool-card">
+              <h4>Adaptation du domicile</h4>
+              <p>Premières recommandations utiles à transmettre au patient et à ses proches.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="viewGestion" class="hidden">
+
+      <section class="section">
+        <div class="section-panel">
+          <p class="gestion-section-label">Outils de gestion</p>
+          <div class="management-tools-grid">
+
+            <a href="bientot-disponible.html" class="mgmt-card" data-color="green-deep">
+              <span class="mgmt-card-dot" aria-label="Nouvelle information"></span>
+              <div class="mgmt-card-top">
+                <span class="mgmt-card-icon green-deep">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#294e46" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  </svg>
+                </span>
+                <span class="mgmt-card-count green-deep" data-kpi="clients-actifs">213 actifs</span>
+              </div>
+              <div class="mgmt-card-body">
+                <h4 class="mgmt-card-title">Clients</h4>
+                <p class="mgmt-card-text">Dossiers, historique, suivi</p>
+              </div>
+              <div class="mgmt-card-footer">
+                <span class="mgmt-card-arrow green-deep">→</span>
+              </div>
+            </a>
+
+            <a href="bientot-disponible.html" class="mgmt-card" data-color="orange">
+              <span class="mgmt-card-alert" data-kpi="commandes-bloquees" aria-label="3 commandes bloquées">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="#c85f18">
+                  <path d="M12 2L1 21h22L12 2zm0 5l7.5 13h-15L12 7zm-1 4v4h2v-4h-2zm0 6v2h2v-2h-2z"/>
+                </svg>
+                <span>3</span>
+              </span>
+              <div class="mgmt-card-top">
+                <span class="mgmt-card-icon orange">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e97123" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4"/>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                  </svg>
+                </span>
+                <span class="mgmt-card-count orange" data-kpi="commandes-cours">12 en cours</span>
+              </div>
+              <div class="mgmt-card-body">
+                <h4 class="mgmt-card-title">Commandes</h4>
+                <p class="mgmt-card-text">Suivi, traitement, livraisons</p>
+              </div>
+              <div class="mgmt-card-footer">
+                <span class="mgmt-card-arrow orange">→</span>
+              </div>
+            </a>
+
+            <a href="bientot-disponible.html" class="mgmt-card" data-color="green-mid">
+              <div class="mgmt-card-top">
+                <span class="mgmt-card-icon green-mid">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#456f65" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                  </svg>
+                </span>
+                <span class="mgmt-card-count green-mid" data-kpi="catalogues-fournisseurs">4 fournisseurs</span>
+              </div>
+              <div class="mgmt-card-body">
+                <h4 class="mgmt-card-title">Catalogues</h4>
+                <p class="mgmt-card-text">Offres, tarifs HT, références</p>
+              </div>
+              <div class="mgmt-card-footer">
+                <span class="mgmt-card-arrow green-mid">→</span>
+              </div>
+            </a>
+
+            <a href="bientot-disponible.html" class="mgmt-card" data-color="orange-light">
+              <span class="mgmt-card-dot" aria-label="Nouvelle information"></span>
+              <div class="mgmt-card-top">
+                <span class="mgmt-card-icon orange-light">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f29a5e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                  </svg>
+                </span>
+                <span class="mgmt-card-count orange-light" data-kpi="formations-nouvelles">2 nouveaux</span>
+              </div>
+              <div class="mgmt-card-body">
+                <h4 class="mgmt-card-title">Formations</h4>
+                <p class="mgmt-card-text">Modules, programmes, suivi</p>
+              </div>
+              <div class="mgmt-card-footer">
+                <span class="mgmt-card-arrow orange-light">→</span>
+              </div>
+            </a>
+
+            <a href="bientot-disponible.html" class="mgmt-card" data-color="sand">
+              <div class="mgmt-card-top">
+                <span class="mgmt-card-icon sand">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6e52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 6h16"/>
+                    <path d="M4 12h16"/>
+                    <path d="M4 18h16"/>
+                    <line x1="16" y1="7" x2="8" y2="7"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                  </svg>
+                </span>
+                <span class="mgmt-card-count sand" data-kpi="ressources-statut">Mis à jour</span>
+              </div>
+              <div class="mgmt-card-body">
+                <h4 class="mgmt-card-title">Ressources</h4>
+                <p class="mgmt-card-text">Documents, contenus métier</p>
+              </div>
+              <div class="mgmt-card-footer">
+                <span class="mgmt-card-arrow sand">→</span>
+              </div>
+            </a>
+
+          </div>
+
+          <div class="mgmt-legend">
+            <span class="mgmt-legend-item">
+              <span class="mgmt-legend-dot"></span>
+              Nouvelle information
+            </span>
+            <span class="mgmt-legend-item">
+              <span class="mgmt-legend-alert">
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="#c85f18">
+                  <path d="M12 2L1 21h22L12 2zm0 5l7.5 13h-15L12 7zm-1 4v4h2v-4h-2zm0 6v2h2v-2h-2z"/>
+                </svg>
+                <span>n</span>
+              </span>
+              Action requise
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section lazy-section">
+        <div class="section-panel">
+          <p class="gestion-section-label">Activité</p>
+          <div class="gestion-kpi-grid">
+
+            <div class="gestion-dashboard-card">
+              <div class="gestion-dashboard-bar"></div>
+              <div class="gestion-dashboard-header">
+                <p class="gestion-dashboard-title">Tableau de bord</p>
+                <div class="gestion-period-filter" title="Disponible prochainement">
+                  <span>Mois</span>
+                  <span>Trimestre</span>
+                  <span>Année</span>
+                </div>
+              </div>
+              <div class="gestion-ca-main">
+                <p class="gestion-ca-label">CA HT total</p>
+                <div class="gestion-ca-row">
+                  <span class="gestion-ca-number" data-kpi="ca-total">128 450 €</span>
+                  <span class="gestion-ca-trend" data-kpi="ca-tendance">▲ +8% vs mois préc.</span>
+                </div>
+              </div>
+              <div class="gestion-sub-grid">
+                <div class="gestion-sub-card">
+                  <p class="gestion-sub-label">Ventes</p>
+                  <p class="gestion-sub-value" data-kpi="ca-ventes">82 300 €</p>
+                </div>
+                <div class="gestion-sub-card">
+                  <p class="gestion-sub-label">Locations</p>
+                  <p class="gestion-sub-value" data-kpi="ca-locations">46 150 €</p>
+                </div>
+                <div class="gestion-sub-card">
+                  <p class="gestion-sub-label">Marge HT</p>
+                  <div class="gestion-sub-row">
+                    <p class="gestion-sub-value" data-kpi="marge-ht">8%</p>
+                    <span class="gestion-sub-trend" data-kpi="marge-tendance">▲ +1pt</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="gestion-actions-card">
+              <div class="gestion-actions-bar"></div>
+              <div class="gestion-actions-header">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#e97123">
+                  <path d="M12 2L1 21h22L12 2zm0 5l7.5 13h-15L12 7zm-1 4v4h2v-4h-2zm0 6v2h2v-2h-2z"/>
+                </svg>
+                <p class="gestion-actions-title">Actions du jour</p>
+              </div>
+
+              <a href="bientot-disponible.html" class="gestion-action-item">
+                <div>
+                  <p class="gestion-action-label">Devis en attente</p>
+                  <p class="gestion-action-number" data-kpi="devis-attente">7</p>
+                  <p class="gestion-action-sub">À convertir ou relancer</p>
+                </div>
+                <div class="gestion-action-right">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f29a5e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                  </svg>
+                  <span class="gestion-action-arrow">→</span>
+                </div>
+              </a>
+
+              <a href="bientot-disponible.html" class="gestion-action-item">
+                <div>
+                  <p class="gestion-action-label">Commandes à valider</p>
+                  <p class="gestion-action-number" data-kpi="commandes-valider">12</p>
+                  <p class="gestion-action-sub">En attente de traitement</p>
+                </div>
+                <div class="gestion-action-right">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f29a5e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4"/>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                  </svg>
+                  <span class="gestion-action-arrow">→</span>
+                </div>
+              </a>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section lazy-section">
+        <div class="section-panel alt">
+          <div class="section-head">
+            <div>
+              <h3>Top ventes</h3>
+              <p>Les produits les plus vendus sur la période — prix achat HT.</p>
+            </div>
+          </div>
+          <div class="products-grid">
+            <article class="product-card">
+              <div class="product-thumb">Visuel produit</div>
+              <div class="product-body">
+                <div class="product-title">Rollator 4 roues standard</div>
+                <div class="product-ref">Réf. ROLL4STD · Hexa</div>
+                <div class="product-meta">Aide à la marche · top vente</div>
+                <div class="price">54,90 € HT</div>
+                <div class="subprice">Prix LPP : 53,81 €</div>
+                <div class="product-actions">
+                  <button class="small-btn primary">Voir la fiche</button>
+                  <button class="small-btn light">Commander</button>
+                </div>
+              </div>
+            </article>
+            <article class="product-card">
+              <div class="product-thumb">Visuel produit</div>
+              <div class="product-body">
+                <div class="product-title">Fauteuil roulant léger</div>
+                <div class="product-ref">Réf. FAURLG07 · Fournisseur X</div>
+                <div class="product-meta">Mobilité · produit stratégique</div>
+                <div class="price">122,90 € HT</div>
+                <div class="subprice">LPPR selon modèle</div>
+                <div class="product-actions">
+                  <button class="small-btn primary">Voir la fiche</button>
+                  <button class="small-btn light">Commander</button>
+                </div>
+              </div>
+            </article>
+            <article class="product-card">
+              <div class="product-thumb">Visuel produit</div>
+              <div class="product-body">
+                <div class="product-title">Tabouret de douche réglable</div>
+                <div class="product-ref">Réf. TABDCH01 · Fournisseur Y</div>
+                <div class="product-meta">Salle de bain · nouveauté</div>
+                <div class="price">68,40 € HT</div>
+                <div class="subprice">Rotation régulière</div>
+                <div class="product-actions">
+                  <button class="small-btn primary">Voir la fiche</button>
+                  <button class="small-btn light">Commander</button>
+                </div>
+              </div>
+            </article>
+            <article class="product-card">
+              <div class="product-thumb">Visuel produit</div>
+              <div class="product-body">
+                <div class="product-title">Chaise percée avec accoudoirs</div>
+                <div class="product-ref">Réf. CHPERC09 · Fournisseur Z</div>
+                <div class="product-meta">Confort · potentiel marge</div>
+                <div class="price">79,00 € HT</div>
+                <div class="subprice">À intégrer au suivi gestion</div>
+                <div class="product-actions">
+                  <button class="small-btn primary">Voir la fiche</button>
+                  <button class="small-btn light">Commander</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section lazy-section">
+        <div class="section-panel">
+          <div class="section-head">
+            <div>
+              <h3>Ressources professionnelles</h3>
+              <p>Les contenus et outils utiles pour former, exploiter et faire progresser l'activité.</p>
+            </div>
+          </div>
+
+          <div class="resources-grid">
+            <div class="resource-card">
+              <h4>Programme Booster MAD</h4>
+              <p>Accéder aux séquences d'accompagnement et aux programmes d'exploitation.</p>
+            </div>
+            <div class="resource-card">
+              <h4>Formations</h4>
+              <p>Retrouver les modules, supports et ressources de montée en compétence.</p>
+            </div>
+            <div class="resource-card">
+              <h4>Documentation</h4>
+              <p>Consulter les documents, nomenclatures et contenus métier utiles.</p>
+            </div>
+            <div class="resource-card">
+              <h4>Informations BtoB</h4>
+              <p>Accéder aux contenus professionnels et aux ressources partenaires.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Prototype homepage LGm@d — version consolidée HTML</footer>
+
+  <script src="scripts/homepage.js"></script>
+
+  <script src="scripts/catalogue-db.js"></script>
+  <script>
+  /* ------------------------------------------------------------------ */
+  /*  Section Produits recommandés — lecture IndexedDB                  */
+  /* ------------------------------------------------------------------ */
+  document.addEventListener('DOMContentLoaded', async () => {
+
+    function euro(v){ return Number(v).toFixed(2).replace('.',',') + ' € TTC'; }
+
+    function buildCard(p) {
+      const imgContent = p.image_url
+        ? `<img src="${p.image_url}" alt="${p.nom}" style="max-height:140px;max-width:100%;object-fit:contain;" loading="lazy">`
+        : 'Visuel produit';
+
+      const subprice = p.base_lppr
+        ? `LPPR : ${Number(p.base_lppr).toFixed(2).replace('.',',')} €`
+        : (p.badges && p.badges.includes('location') ? 'Produit location' : 'Produit vente');
+
+      const ficheURL = `produits/rollator-4-roues-standard.html?ref=${encodeURIComponent(p.reference)}`;
+
+      return `
+        <article class="product-card">
+          <div class="product-thumb" style="${p.image_url ? 'padding:12px;' : ''}">${imgContent}</div>
+          <div class="product-body">
+            <div class="product-title">${p.nom}</div>
+            <div class="product-ref">Réf. ${p.reference}</div>
+            <div class="product-meta">${p.categorie || ''}</div>
+            <div class="price">${euro(p.prix_ttc)}</div>
+            <div class="subprice">${subprice}</div>
+            <div class="product-actions">
+              <a href="${ficheURL}" class="small-btn primary" style="text-decoration:none;display:inline-flex;align-items:center">Voir le produit</a>
+              <button class="small-btn light">Ajouter au conseil</button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    const grid    = document.getElementById('recommandes-grid');
+    const loading = document.getElementById('recommandes-loading');
+
+    try {
+      const produits = await CatalogueDB.getProduitsRecommandes();
+
+      if (!produits.length) {
+        loading.innerHTML = `
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 20px">
+            <div style="font-size:36px">⭐</div>
+            <div style="font-weight:700;font-size:15px;color:var(--muted)">Aucun produit recommandé</div>
+            <div style="font-size:13px;color:var(--muted);text-align:center;max-width:340px">
+              Marquez des produits comme <strong>recommandés</strong> depuis la
+              <a href="admin.html" style="color:var(--lg-green);font-weight:700">page d'administration</a>
+              pour les afficher ici.
+            </div>
+          </div>`;
+        return;
+      }
+
+      loading.remove();
+      produits.forEach(p => grid.insertAdjacentHTML('beforeend', buildCard(p)));
+
+    } catch(e) {
+      loading.innerHTML = '<div style="padding:20px;color:#999;font-size:13px">Impossible de charger les produits.</div>';
+      console.warn('Recommandés IndexedDB:', e);
+    }
+  });
+  </script>
+</body>
+</html>

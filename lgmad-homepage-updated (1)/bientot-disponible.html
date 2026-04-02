@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LGm@d — Fonctionnalité en cours de développement.">
+  <title>LGm@d – Bientôt disponible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/common.css">
+  <style>
+    body{
+      background:
+        radial-gradient(circle at top left, #f7f1e8 0%, transparent 24%),
+        linear-gradient(180deg, #f3eee7 0%, #f7f8f5 100%);
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .card{
+      text-align:center;
+      background:rgba(255,255,255,.92);
+      padding:48px 40px;
+      border-radius:24px;
+      border:1px solid rgba(227,233,229,.92);
+      box-shadow:0 16px 40px rgba(23,33,43,.08);
+      max-width:460px;
+      width:100%;
+      backdrop-filter:blur(8px);
+    }
+    .logo{height:36px;margin:0 auto 28px;}
+    .icon{font-size:48px;margin-bottom:16px;}
+    h1{
+      margin:0 0 12px;
+      color:var(--lg-green);
+      font-size:28px;
+      font-weight:800;
+      letter-spacing:-.02em;
+    }
+    p{
+      margin:0 0 28px;
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.6;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:12px 22px;
+      border-radius:12px;
+      background:var(--lg-green);
+      color:#fff;
+      font-weight:700;
+      font-size:14px;
+      transition:background .15s;
+    }
+    .btn:hover{background:var(--lg-green-2);}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="images/LGmad-logo.png" alt="LGm@d" class="logo">
+    <div class="icon">🚧</div>
+    <h1>Bientôt disponible</h1>
+    <p>Cette fonctionnalité est en cours de développement dans LGm@d. Elle sera prochainement accessible depuis votre espace.</p>
+    <a href="index.html" class="btn">← Retour à l'accueil</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,3 @@
+[submodule "lgmad-chatbot"]
+	path = lgmad-chatbot
+	url = https://github.com/lservignat-alt/lgmad-chatbot.git

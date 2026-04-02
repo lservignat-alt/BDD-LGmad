@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="description" content="Questionnaire autonomie LGm@d — évaluez vos besoins en aides techniques et matériel médical.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LGm@d – Questionnaire autonomie</title>
+
+  <link rel="stylesheet" href="../styles/common.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --lg-green:#294e46;
+      --lg-green-2:#3a6b61;
+      --lg-green-3:#456f65;
+      --lg-green-soft:#e8f3ef;
+      --lg-green-block:#edf4f1;
+      --lg-green-tint:#f6fbf8;
+
+      --lg-orange:#e97123;
+      --lg-orange-2:#c85f18;
+      --lg-orange-soft:#fcf1e8;
+      --lg-orange-block:#fff2e9;
+
+      --c-mob:#3f7f73;    --c-mob-rgb:63,127,115;
+      --c-tr:#4fa7a1;     --c-tr-rgb:79,167,161;
+      --c-avq:#4c7ecf;    --c-avq-rgb:76,126,207;
+      --c-wc:#7b6bb3;     --c-wc-rgb:123,107,179;
+      --c-rec:#e97123;    --c-rec-rgb:233,113,35;
+      --c-home:#c79a4a;   --c-home-rgb:199,154,74;
+
+      --fragile:#56756d;
+      --moderee:#294e46;
+      --aggravee:#e97123;
+
+      --bg:#f7f8f5;
+      --card:#ffffff;
+      --border:#e3e9e5;
+      --text:#17212b;
+      --muted:#667085;
+
+      --accent: var(--lg-orange);
+      --accent-rgb: 233,113,35;
+
+      --shadow-xs:0 2px 8px rgba(23,33,43,.04);
+      --shadow-soft:0 10px 24px rgba(23,33,43,.05);
+      --shadow:0 16px 38px rgba(23,33,43,.08);
+      --shadow-strong:0 24px 60px rgba(23,33,43,.12);
+
+      --max:1240px;
+      --radius-xl:28px;
+      --radius-lg:22px;
+      --radius-md:18px;
+      --radius-sm:14px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+
+    body{
+      margin:0;
+      font-family:Inter, Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, #f7f1e8 0%, transparent 24%),
+        radial-gradient(circle at right 12% top 10%, rgba(233,113,35,.05) 0%, transparent 18%),
+        linear-gradient(180deg, #f3eee7 0%, #f7f8f5 100%);
+    }
+
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;cursor:pointer}
+    img{max-width:100%;display:block}
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:60;
+      background:rgba(255,255,255,.84);
+      border-bottom:1px solid rgba(227,233,229,.9);
+      box-shadow:0 4px 18px rgba(23,33,43,.045);
+      backdrop-filter:blur(14px);
+    }
+
+    .topbar-inner{
+      width:min(var(--max), calc(100% - 40px));
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:12px 0;
+    }
+
+    .logo-area{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+
+    .logo{
+      height:34px;
+      width:auto;
+      display:block;
+    }
+
+    .brand{
+      display:flex;
+      flex-direction:column;
+      line-height:1.1;
+      min-width:0;
+    }
+
+    .brand-name{
+      font-weight:800;
+      font-size:15px;
+      color:var(--lg-green);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .brand-tagline{
+      font-size:11px;
+      color:#6f7d87;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .topbar-right{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .step{
+      color:var(--lg-green);
+      font-weight:800;
+      font-size:12px;
+      background:#edf5f1;
+      border:1px solid #d8e6df;
+      padding:8px 11px;
+      border-radius:999px;
+      white-space:nowrap;
+    }
+
+    .header-home{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:12px;
+      background:#fff;
+      border:1px solid var(--border);
+      color:var(--text);
+      font-weight:700;
+      box-shadow:var(--shadow-xs);
+      transition:.18s ease;
+    }
+
+    .header-home:hover{
+      transform:translateY(-1px);
+      box-shadow:0 8px 16px rgba(23,33,43,.07);
+    }
+
+    .container{
+      width:min(var(--max), calc(100% - 40px));
+      margin:0 auto;
+      padding:24px 0 54px;
+    }
+
+    .page-shell{
+      display:grid;
+      gap:16px;
+    }
+
+    .page-intro{
+      padding:22px 24px;
+      border-radius:26px;
+      background:linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.66) 100%);
+      border:1px solid rgba(227,233,229,.92);
+      box-shadow:var(--shadow-soft);
+      backdrop-filter:blur(8px);
+    }
+
+    .page-intro h1{
+      margin:0 0 8px;
+      font-size:34px;
+      line-height:1.05;
+      letter-spacing:-.03em;
+      color:var(--lg-green);
+      font-weight:800;
+    }
+
+    .page-intro p{
+      margin:0;
+      font-size:15px;
+      line-height:1.48;
+      color:#53636e;
+      max-width:820px;
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.88) 100%);
+      border:1px solid rgba(227,233,229,.95);
+      border-radius:24px;
+      padding:22px;
+      box-shadow:var(--shadow-soft);
+      backdrop-filter:blur(8px);
+    }
+
+    .card[data-theme="mob"]   { --accent: var(--c-mob);  --accent-rgb: var(--c-mob-rgb); }
+    .card[data-theme="transf"]{ --accent: var(--c-tr);   --accent-rgb: var(--c-tr-rgb); }
+    .card[data-theme="avq"]   { --accent: var(--c-avq);  --accent-rgb: var(--c-avq-rgb); }
+    .card[data-theme="prot"]  { --accent: var(--c-wc);   --accent-rgb: var(--c-wc-rgb); }
+    .card[data-theme="recent"]{ --accent: var(--c-rec);  --accent-rgb: var(--c-rec-rgb); }
+    .card[data-theme="home"]  { --accent: var(--c-home); --accent-rgb: var(--c-home-rgb); }
+    .card[data-theme="result"]{ --accent: var(--lg-orange); --accent-rgb: 233,113,35; }
+    .card[data-theme="priorities"]{ --accent: var(--lg-orange); --accent-rgb: 233,113,35; }
+
+    .topmeta{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:12px;
+      margin-bottom:16px;
+      padding-left:14px;
+      border-left:6px solid rgba(var(--accent-rgb), .9);
+    }
+
+    .topmeta h2{
+      margin:0;
+      font-size:24px;
+      line-height:1.12;
+      font-weight:800;
+      letter-spacing:-.02em;
+      color:var(--lg-green);
+    }
+
+    .sub{
+      margin:8px 0 0;
+      color:var(--muted);
+      line-height:1.45;
+      font-size:15px;
+      max-width:860px;
+    }
+
+    .options{
+      display:grid;
+      gap:12px;
+      margin-top:16px;
+    }
+
+    .opt{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding:14px;
+      border:1px solid var(--border);
+      border-radius:16px;
+      cursor:pointer;
+      user-select:none;
+      background:#fff;
+      transition:.16s ease;
+      box-shadow:0 8px 18px rgba(23,33,43,.03);
+    }
+
+    .opt:hover{
+      border-color:#d3ddd8;
+      transform:translateY(-1px);
+      box-shadow:0 14px 24px rgba(23,33,43,.06);
+    }
+
+    .opt input{
+      margin-top:3px;
+      transform:scale(1.1);
+      accent-color:var(--accent);
+    }
+
+    .opt .lbl{
+      font-weight:800;
+      font-size:14px;
+      line-height:1.3;
+      color:var(--text);
+    }
+
+    .opt .hint{
+      margin-top:4px;
+      font-size:13px;
+      color:var(--muted);
+      line-height:1.35;
+    }
+
+    .opt.selected{
+      border-color: rgba(var(--accent-rgb), .75);
+      box-shadow:0 12px 26px rgba(var(--accent-rgb), .14);
+      background:linear-gradient(180deg,#fff, rgba(var(--accent-rgb), .06));
+    }
+
+    .buttons{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      margin-top:16px;
+      padding-top:16px;
+      border-top:1px dashed var(--border);
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    button{
+      appearance:none;
+      border:none;
+      padding:12px 16px;
+      border-radius:12px;
+      font-weight:800;
+      cursor:pointer;
+      transition:.14s ease;
+      min-width:160px;
+    }
+
+    button.primary{
+      background:linear-gradient(180deg, #f28a45 0%, var(--lg-orange) 100%);
+      color:#fff;
+      box-shadow:0 10px 22px rgba(233,113,35,.22);
+    }
+
+    button.primary:hover{transform:translateY(-1px)}
+
+    button.primary:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+      box-shadow:none;
+      transform:none;
+    }
+
+    button.secondary{
+      background:#fff;
+      border:1px solid var(--border);
+      color:var(--text);
+    }
+
+    .info{
+      flex:1;
+      min-width:220px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.4;
+      padding:6px 0;
+    }
+
+    /* ÉTAPE 10 — cartes au format homepage */
+    .tiles{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:12px;
+      margin-top:16px;
+    }
+
+    .tile{
+      position:relative;
+      display:grid;
+      grid-template-columns:84px 1fr 34px;
+      gap:12px;
+      align-items:center;
+      min-height:122px;
+      padding:10px;
+      border-radius:12px;
+      overflow:hidden;
+      cursor:pointer;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      background:#fff;
+      border:1px solid #dce6e1;
+    }
+
+    .tile:hover{
+      transform:translateY(-2px);
+      box-shadow:0 14px 28px rgba(23,33,43,.09);
+    }
+
+    .tile.selected{
+      border-color:var(--lg-orange);
+      box-shadow:0 12px 24px rgba(233,113,35,.16);
+      background:linear-gradient(180deg, #ffffff 0%, #fff8f3 100%);
+    }
+
+    .tile-media{
+      width:84px;
+      height:84px;
+      border-radius:10px;
+      overflow:hidden;
+      background:#eef3f1;
+      flex:0 0 auto;
+    }
+
+    .tile-media img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center;
+      transition:transform .24s ease;
+    }
+
+    .tile:hover .tile-media img{
+      transform:scale(1.03);
+    }
+
+    .tile-body{
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:5px;
+      padding-right:2px;
+    }
+
+    .tile-top{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .tile-badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      height:24px;
+      padding:0 8px;
+      border-radius:7px;
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:.04em;
+      color:#fff;
+      text-transform:uppercase;
+      line-height:1;
+      background:#7f9f92;
+    }
+
+    .tile-title{
+      margin:0;
+      font-size:17px;
+      line-height:1.14;
+      letter-spacing:-.01em;
+      font-weight:800;
+      color:var(--lg-green);
+    }
+
+    .tile-note{
+      margin:0;
+      font-size:13px;
+      line-height:1.38;
+      color:#4f5d68;
+      max-width:95%;
+    }
+
+    .tile-cta{
+      width:34px;
+      height:34px;
+      justify-self:end;
+      display:grid;
+      place-items:center;
+      border-radius:9px;
+      background:#edf5f1;
+      border:1px solid #dbe8e1;
+      color:#7aa087;
+      font-size:12px;
+      font-weight:800;
+      transition:transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+    }
+
+    .tile.selected .tile-cta{
+      background:#fff3ea;
+      border-color:#f2dac7;
+      color:var(--lg-orange);
+    }
+
+    .tile:hover .tile-cta{
+      transform:translateX(2px);
+    }
+
+    .resultBanner{
+      border-radius:18px;
+      padding:20px;
+      color:#fff;
+      margin-top:16px;
+      box-shadow:0 10px 26px rgba(15,23,42,.10);
+    }
+
+    .resultBanner h3{
+      margin:0;
+      font-size:24px;
+      font-weight:800;
+      line-height:1.12;
+    }
+
+    .resultBanner p{
+      margin:7px 0 0;
+      font-weight:500;
+      opacity:.96;
+      line-height:1.4;
+      font-size:15px;
+    }
+
+    a.linkbtn, button.linkbtn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      text-decoration:none;
+      background:#fff;
+      border:1px solid var(--border);
+      padding:11px 14px;
+      border-radius:12px;
+      font-weight:800;
+      color:var(--text);
+      transition:.14s ease;
+    }
+
+    a.linkbtn:hover, button.linkbtn:hover{
+      border-color:#cbd5e1;
+      transform:translateY(-1px);
+    }
+
+    a.linkbtn.primary, button.linkbtn.primary{
+      background:linear-gradient(180deg,#fff,#fff2ea);
+      border-color:#ffd0b6;
+    }
+
+    .kpiGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:14px;
+    }
+
+    .kpiBox{
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:16px;
+      padding:14px;
+      box-shadow:0 8px 20px rgba(15,23,42,.05);
+    }
+
+    .kpiLabel{
+      margin:0;
+      color:var(--muted);
+      font-size:12px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.04em;
+    }
+
+    .kpiValue{
+      margin:7px 0 0;
+      font-size:16px;
+      font-weight:800;
+      line-height:1.3;
+    }
+
+    .chartBox{
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:16px;
+      padding:14px;
+      box-shadow:0 8px 20px rgba(15,23,42,.05);
+      margin-top:14px;
+    }
+
+    .chartTitle{
+      margin:0;
+      font-weight:800;
+      font-size:14px;
+      color:var(--text);
+    }
+
+    .chartRows{
+      display:grid;
+      gap:9px;
+      margin-top:12px;
+    }
+
+    .chartRow{
+      display:grid;
+      grid-template-columns: 132px 1fr 190px;
+      gap:10px;
+      align-items:center;
+    }
+
+    .chartName{
+      font-size:12px;
+      font-weight:800;
+      color:var(--text);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .chartText{
+      font-size:12px;
+      color:var(--muted);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      text-align:right;
+    }
+
+    .barTrack{
+      height:10px;
+      border-radius:999px;
+      background:rgba(15,23,42,.06);
+      border:1px solid rgba(15,23,42,.08);
+      overflow:hidden;
+    }
+
+    .barFill{
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background:rgba(15,23,42,.25);
+    }
+
+    .barFill.mob{   background: rgb(var(--c-mob-rgb)); }
+    .barFill.tr{    background: rgb(var(--c-tr-rgb)); }
+    .barFill.avq{   background: rgb(var(--c-avq-rgb)); }
+    .barFill.wc{    background: rgb(var(--c-wc-rgb)); }
+    .barFill.rec{   background: rgb(var(--c-rec-rgb)); }
+    .barFill.home{  background: rgb(var(--c-home-rgb)); }
+
+    .actionsRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+
+    .actionsRow .linkbtn{
+      flex:1;
+      min-width:240px;
+    }
+
+    .chips{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .chip{
+      font-size:12px;
+      font-weight:800;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(15,23,42,.03);
+      color:var(--text);
+      white-space:nowrap;
+    }
+
+    .chip.empty{
+      color:var(--muted);
+      font-weight:700;
+    }
+
+    /* Étape résultat — cartes cohérentes */
+    .result-pathways{
+      margin-top:14px;
+      display:grid;
+      gap:12px;
+      grid-template-columns:repeat(3, 1fr);
+    }
+
+    .result-pathways-title{
+      margin:16px 0 0;
+      font-size:14px;
+      font-weight:800;
+      color:var(--text);
+    }
+
+    .path-card{
+      position:relative;
+      display:grid;
+      grid-template-columns:84px 1fr 34px;
+      gap:12px;
+      align-items:center;
+      min-height:122px;
+      padding:10px;
+      border-radius:12px;
+      overflow:hidden;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      background:#fff;
+      border:1px solid #dce6e1;
+    }
+
+    .path-card:hover{
+      transform:translateY(-2px);
+      box-shadow:0 14px 28px rgba(23,33,43,.09);
+    }
+
+    .path-card-media{
+      width:84px;
+      height:84px;
+      border-radius:10px;
+      overflow:hidden;
+      background:#eef3f1;
+    }
+
+    .path-card-media img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center;
+      transition:transform .24s ease;
+    }
+
+    .path-card:hover .path-card-media img{
+      transform:scale(1.03);
+    }
+
+    .path-card-body{
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:5px;
+      padding-right:2px;
+    }
+
+    .path-card-top{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .path-card-badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      height:24px;
+      padding:0 8px;
+      border-radius:7px;
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:.04em;
+      color:#fff;
+      text-transform:uppercase;
+      line-height:1;
+      background:#7f9f92;
+    }
+
+    .path-card-title{
+      margin:0;
+      font-size:17px;
+      line-height:1.14;
+      letter-spacing:-.01em;
+      font-weight:800;
+      color:var(--lg-green);
+    }
+
+    .path-card-text{
+      margin:0;
+      font-size:13px;
+      line-height:1.38;
+      color:#4f5d68;
+      max-width:95%;
+    }
+
+    .path-card-arrow{
+      width:30px;
+      height:30px;
+      justify-self:end;
+      display:grid;
+      place-items:center;
+      border-radius:9px;
+      border:1px solid #dbe8e1;
+      color:#7aa087;
+      background:#edf5f1;
+      font-size:15px;
+      font-weight:800;
+      transition:transform .18s ease;
+    }
+
+    .path-card:hover .path-card-arrow{
+      transform:translateX(2px);
+    }
+
+    @media (max-width:1180px){
+      .tiles{grid-template-columns:repeat(2,1fr);}
+      .result-pathways{grid-template-columns:repeat(2,1fr);}
+    }
+
+    @media (max-width:980px){
+      .tiles{grid-template-columns:1fr;}
+      .result-pathways{grid-template-columns:1fr;}
+    }
+
+    @media (max-width:760px){
+      .topbar-inner,
+      .container{
+        width:min(var(--max), calc(100% - 24px));
+      }
+
+      .topbar-inner{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .topbar-right{
+        width:100%;
+        justify-content:space-between;
+      }
+
+      .page-intro{
+        padding:18px 16px;
+      }
+
+      .page-intro h1{
+        font-size:28px;
+      }
+
+      .card{
+        padding:16px;
+        border-radius:20px;
+      }
+
+      .topmeta h2{
+        font-size:21px;
+      }
+
+      .kpiGrid{grid-template-columns:1fr;}
+      .chartRow{grid-template-columns: 96px 1fr 120px;}
+
+      .tile,
+      .path-card{
+        grid-template-columns:72px 1fr 30px;
+        gap:10px;
+        min-height:114px;
+        padding:10px;
+      }
+
+      .tile-media,
+      .path-card-media{
+        width:72px;
+        height:72px;
+        border-radius:10px;
+      }
+
+      .tile-title,
+      .path-card-title{
+        font-size:16px;
+      }
+
+      .tile-note,
+      .path-card-text{
+        font-size:13px;
+      }
+
+      .tile-cta,
+      .path-card-arrow{
+        width:28px;
+        height:28px;
+        border-radius:8px;
+        font-size:14px;
+      }
+
+      .buttons{
+        align-items:stretch;
+      }
+
+      .buttons button{
+        width:100%;
+      }
+
+      .info{
+        min-width:100%;
+        order:3;
+      }
+    }
+
+    @media print {
+      .topbar, .buttons { display:none !important; }
+      body{ background:#fff; }
+      .tile, .path-card{ break-inside:avoid; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo-area">
+        <img src="images/lgmad-logo-trsp.png" class="logo" alt="LGm@d">
+        <div class="brand">
+          <div class="brand-name">Questionnaire autonomie</div>
+          <div class="brand-tagline">Le réflexe MAD</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="step" id="stepPill">Étape 1 / 10</div>
+        <a href="../index.html" class="header-home">← Retour accueil</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-shell">
+      <section class="page-intro">
+        <h1>Qualifier rapidement la situation d’autonomie</h1>
+        <p>Ce questionnaire aide à repérer le niveau de fragilité, à prioriser les besoins et à orienter vers les parcours conseil LGm@d les plus pertinents.</p>
+      </section>
+
+      <section class="card" id="card" data-theme="neutral"></section>
+
+      <div class="buttons">
+        <button class="secondary" id="btnPrev">← Retour à l’accueil</button>
+        <div class="info" id="info">Choisis une réponse pour activer “Suivant”.</div>
+        <button class="primary" id="btnNext" disabled>Suivant →</button>
+      </div>
+    </div>
+  </main>
+
+<script>
+  const HOME_URL = "../index.html";
+
+  const parcours = [
+    { key:"marche",      title:"Aide à la marche",   img:"images/marche.png",      url:"../parcours-aide-marche.html",      note:"Cannes, déambulateurs, prévention des chutes." },
+    { key:"chambre",     title:"La chambre",         img:"images/chambre.png",     url:"../parcours-chambre.html",          note:"Lit, confort, prévention escarres." },
+    { key:"fauteuils",   title:"Fauteuils roulants", img:"images/fauteuils.png",   url:"../parcours-fauteuils.html",        note:"Mobilité assistée et transferts." },
+    { key:"salledebain", title:"Salle de bain",      img:"images/salledebain.png", url:"../parcours-salle-de-bain.html",    note:"Barres, sièges, antidérapants." },
+    { key:"wc",          title:"Toilettes",          img:"images/wc.png",          url:"../parcours-toilettes.html",        note:"Réhausseurs WC, barres d’appui." },
+    { key:"aide",        title:"Aides techniques",   img:"images/aide.png",        url:"../parcours-aides-techniques.html", note:"Faciliter les gestes du quotidien." },
+  ];
+
+  const AMELI_PDF_60_70 = "https://www.ameli.fr/sites/default/files/Documents/Mon-bilan-prevention-autoquestionnaire-60-65ans.pdf";
+  const AMELI_PDF_70P   = "https://www.ameli.fr/sites/default/files/Documents/Mon-bilan-prevention-autoquestionnaire-70-75ans.pdf";
+
+  const questions = [
+    { title:"Qui répond ?", name:"role", type:"radio", options:[
+      {v:"patient", l:"Le patient", h:"Je réponds pour moi"},
+      {v:"aidant",  l:"Un aidant / un proche", h:"Je réponds pour un parent / un proche"}
+    ]},
+
+    { title:"Âge", name:"age", type:"radio", options:[
+      {v:"60-70", l:"60–70 ans"},
+      {v:"70-80", l:"70–80 ans"},
+      {v:"80+",   l:"80 ans et +"}
+    ]},
+
+    { title:"Sexe", name:"sexe", type:"radio", options:[
+      {v:"F", l:"Femme"},
+      {v:"H", l:"Homme"}
+    ]},
+
+    { title:"Mobilité / déplacements", name:"mob", type:"radio", score:true, options:[
+      {v:"mob_0", l:"Marche sans difficulté", h:"Déplacements faciles", score:0},
+      {v:"mob_1", l:"Marche difficile / limitée", h:"Fatigue, douleurs, essoufflement", score:1},
+      {v:"mob_2", l:"Besoin d’une aide (canne / déambulateur)", h:"Sécurisation nécessaire", score:2},
+      {v:"mob_3", l:"Très limité (fauteuil / transferts / alité)", h:"Dépendance importante", score:3}
+    ]},
+
+    { title:"Se lever / s’asseoir (transferts)", name:"transf", type:"radio", score:true, options:[
+      {v:"tr_0", l:"Facilement", score:0},
+      {v:"tr_1", l:"Avec difficulté", h:"Besoin d’un appui / effort important", score:1},
+      {v:"tr_2", l:"Avec aide", h:"Aide d’une personne ou d’un équipement", score:2}
+    ]},
+
+    { title:"Autonomie dans la vie quotidienne", name:"avq", type:"radio", score:true, options:[
+      {v:"avq_0", l:"Pas d’aide nécessaire", score:0},
+      {v:"avq_1", l:"Aide parfois", h:"Aide ponctuelle / selon les jours", score:1},
+      {v:"avq_2", l:"Aide tous les jours", h:"Aide régulière / quotidienne", score:2}
+    ]},
+
+    { title:"Toilettes & protections", name:"prot", type:"radio", score:true, options:[
+      {v:"prot_0", l:"Tout va bien (pas de protections)", score:0},
+      {v:"prot_1", l:"Petits accidents ou urgences (protections parfois)", score:1},
+      {v:"prot_2", l:"Protections tous les jours – autonome", h:"La personne met et retire seule ses protections", score:1},
+      {v:"prot_3", l:"Protections tous les jours – avec aide", h:"Aide nécessaire pour les protections ou les toilettes", score:2}
+    ]},
+
+    { title:"Situation récente", name:"recent", type:"radio", score:true, options:[
+      {v:"rec_aucune", l:"Aucune situation récente", score:0},
+      {v:"rec_chutes", l:"Chute(s) récente(s)", h:"Dans les 6–12 derniers mois", score:1},
+      {v:"rec_hospit", l:"Retour d’hospitalisation récent", score:1},
+      {v:"rec_perte",  l:"Perte d’autonomie récente et marquée", score:2}
+    ]},
+
+    { title:"Difficultés au domicile", name:"home", type:"radio", score:true, options:[
+      {v:"home_0", l:"Non / domicile plutôt adapté", score:0},
+      {v:"home_1", l:"Oui : 1 difficulté (escaliers ou baignoire)", score:1},
+      {v:"home_2", l:"Oui : plusieurs difficultés", h:"Aménagement prioritaire", score:2}
+    ]},
+
+    { title:"Quelles sont les priorités ?", name:"priorities", type:"tilesRank" },
+
+    { title:"Résultat & orientation", name:"result", type:"result" }
+  ];
+
+  let step = 0;
+  const data = {};
+  const card = document.getElementById("card");
+  const stepPill = document.getElementById("stepPill");
+  const btnPrev = document.getElementById("btnPrev");
+  const btnNext = document.getElementById("btnNext");
+  const info = document.getElementById("info");
+
+  function totalSteps(){ return questions.length; }
+  function currentQuestion(){ return questions[step]; }
+
+  function goHome(){
+    window.location.href = HOME_URL;
+  }
+
+  function themeForQuestion(q){
+    if(!q) return "neutral";
+    if(q.type === "result") return "result";
+    if(q.type === "tilesRank") return "priorities";
+    const themed = new Set(["mob","transf","avq","prot","recent","home"]);
+    return themed.has(q.name) ? q.name : "neutral";
+  }
+
+  function hasAnswer(q){
+    if(q.type === "result") return true;
+    const v = data[q.name];
+    if(q.type === "tilesRank") return Array.isArray(v) && v.length > 0;
+    return v !== undefined && v !== null && String(v).length > 0;
+  }
+
+  function setNextEnabled(){
+    const q = currentQuestion();
+    const ok = hasAnswer(q);
+    btnNext.disabled = !ok && q.type !== "result";
+    info.textContent = (q.type === "result")
+      ? "Vous pouvez revenir en arrière pour ajuster."
+      : (ok ? "OK. Cliquez sur “Suivant”." : "Choisis une réponse pour activer “Suivant”.");
+  }
+
+  function scoreFor(name, fallback = 0){
+    const q = questions.find(x => x.name === name);
+    const selected = data[name];
+    if(!q || !q.options) return fallback;
+    const opt = q.options.find(o => o.v === selected);
+    return opt ? (opt.score ?? fallback) : fallback;
+  }
+
+  function classify(score){
+    if(score <= 5){
+      return {
+        label:"Autonomie fragile",
+        color:getComputedStyle(document.documentElement).getPropertyValue('--fragile').trim(),
+        gir:"GIR 5-6",
+        logic:"Prévention",
+        msg:"La personne reste globalement autonome mais présente des fragilités. Des aides simples peuvent sécuriser le quotidien."
+      };
+    }
+    if(score <= 9){
+      return {
+        label:"Dépendance modérée",
+        color:getComputedStyle(document.documentElement).getPropertyValue('--moderee').trim(),
+        gir:"GIR 3-4",
+        logic:"Installation",
+        msg:"La perte d’autonomie nécessite l’installation d’aides techniques pour sécuriser les déplacements et les gestes du quotidien."
+      };
+    }
+    return {
+      label:"Dépendance aggravée",
+      color:getComputedStyle(document.documentElement).getPropertyValue('--aggravee').trim(),
+      gir:"GIR 1-2",
+      logic:"Équipement complet",
+      msg:"La perte d’autonomie est importante. Un équipement complet du domicile est nécessaire."
+      };
+  }
+
+  function ameliPdfForAgeBucket(ageBucket){
+    if(ageBucket === "60-70") return AMELI_PDF_60_70;
+    if(ageBucket === "70-80") return AMELI_PDF_70P;
+    if(ageBucket === "80+")   return AMELI_PDF_70P;
+    return AMELI_PDF_60_70;
+  }
+
+  function absHref(relativePath){
+    try{
+      return encodeURI(new URL(relativePath, window.location.href).href);
+    }catch(e){
+      return encodeURI(relativePath);
+    }
+  }
+
+  function mailRecap(subject, body){
+    const mailto = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+  }
+
+  function labelsFromKeys(keys){
+    return (keys || []).map(k => parcours.find(p => p.key === k)?.title).filter(Boolean);
+  }
+
+  function selectedParcoursObjects(keys){
+    return (keys || []).map(k => parcours.find(p => p.key === k)).filter(Boolean);
+  }
+
+  function txtMob(v){
+    if(v===0) return "RAS";
+    if(v===1) return "Difficulté / limitation";
+    if(v===2) return "Aide nécessaire (canne / déambulateur)";
+    return "Très limité (fauteuil / transferts / alité)";
+  }
+  function txtTransf(v){
+    if(v===0) return "RAS";
+    if(v===1) return "Avec difficulté";
+    return "Avec aide";
+  }
+  function txtAVQ(v){
+    if(v===0) return "RAS";
+    if(v===1) return "Besoin d’aide partielle";
+    return "Besoin d’aide fréquente";
+  }
+  function txtWC(v){
+    if(v===0) return "RAS";
+    if(v===1) return "Risque / difficulté";
+    return "Dépendance / besoin d’aménagement";
+  }
+  function txtRecent(v){
+    if(v===0) return "Aucun signal récent";
+    if(v===1) return "Signal récent (chute / retour hospit.)";
+    return "Signal fort (perte d’autonomie marquée)";
+  }
+  function txtHome(v){
+    if(v===0) return "RAS";
+    if(v===1) return "Quelques obstacles";
+    return "Obstacles importants / risque";
+  }
+
+  function pct(val, max){
+    if(max <= 0) return 0;
+    return Math.round((val / max) * 100);
+  }
+
+  function sevOpacity(val, max){
+    if(val <= 0) return 0.18;
+    if(max === 3){
+      if(val === 1) return 0.45;
+      if(val === 2) return 0.75;
+      return 1.0;
+    }
+    if(max === 2){
+      if(val === 1) return 0.60;
+      return 1.0;
+    }
+    return 0.75;
+  }
+
+  function render(){
+    const q = currentQuestion();
+    card.dataset.theme = themeForQuestion(q);
+
+    stepPill.textContent = `Étape ${step+1} / ${totalSteps()}`;
+    btnPrev.textContent = (step === 0) ? "← Retour à l’accueil" : "← Retour";
+    btnNext.textContent = (step === totalSteps()-1) ? "Recommencer" : "Suivant →";
+
+    if(q.type === "radio"){
+      const selected = data[q.name];
+
+      let html = `<div class="topmeta"><h2>${q.title}</h2></div>`;
+
+      if(q.name === "prot"){
+        html += `<p class="sub">Question utile pour adapter les solutions de confort et de sécurité.</p>`;
+      }
+
+      html += `<div class="options">`;
+
+      q.options.forEach((o) => {
+        const isSel = (selected === o.v);
+        html += `
+          <label class="opt ${isSel ? "selected":""}">
+            <input type="radio" name="${q.name}" value="${o.v}" ${isSel ? "checked":""} />
+            <div>
+              <div class="lbl">${o.l}</div>
+              ${o.h ? `<div class="hint">${o.h}</div>` : ""}
+            </div>
+          </label>
+        `;
+      });
+
+      html += `</div>`;
+      card.innerHTML = html;
+
+      card.querySelectorAll(`input[name="${q.name}"]`).forEach(inp => {
+        inp.addEventListener("change", (e) => {
+          data[q.name] = e.target.value;
+          render();
+        });
+      });
+
+      setNextEnabled();
+      return;
+    }
+
+    if(q.type === "tilesRank"){
+      if(!Array.isArray(data[q.name])) data[q.name] = [];
+      const selected = data[q.name];
+
+      let html = `
+        <div class="topmeta"><h2>${q.title}</h2></div>
+        <p class="sub">Choisissez jusqu’à <b>3 priorités</b>. L’ordre de sélection définit l’importance (1 → 2 → 3).</p>
+        <div class="tiles">
+      `;
+
+      parcours.forEach(p => {
+        const idx = selected.indexOf(p.key);
+        const rank = idx >= 0 ? (idx + 1) : null;
+
+        html += `
+          <div class="tile ${rank ? "selected":""}" data-key="${p.key}">
+            <div class="tile-media">
+              <img src="${p.img}" alt="${p.title}">
+            </div>
+
+            <div class="tile-body">
+              <div class="tile-top">
+                <span class="tile-badge">MAD</span>
+                <h3 class="tile-title">${p.title}</h3>
+              </div>
+              <p class="tile-note">${p.note || ""}</p>
+            </div>
+
+            <div class="tile-cta">${rank ? rank : "＋"}</div>
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      card.innerHTML = html;
+
+      card.querySelectorAll(".tile").forEach(t => {
+        t.addEventListener("click", () => {
+          const key = t.getAttribute("data-key");
+          let arr = data[q.name];
+
+          if(arr.includes(key)){
+            arr = arr.filter(k => k !== key);
+          } else {
+            if(arr.length < 3) arr = [...arr, key];
+          }
+          data[q.name] = arr;
+          render();
+        });
+      });
+
+      btnNext.disabled = selected.length === 0;
+      info.textContent = selected.length
+        ? `Priorités : ${labelsFromKeys(selected).join(" → ")}`
+        : "Choisissez au moins une priorité";
+      return;
+    }
+
+    if(q.type === "result"){
+      const score =
+        scoreFor("mob") +
+        scoreFor("transf") +
+        scoreFor("avq") +
+        scoreFor("prot") +
+        scoreFor("recent") +
+        scoreFor("home");
+
+      const c = classify(score);
+
+      const ameliPdf = ameliPdfForAgeBucket(data.age);
+      const ameliHref = absHref(ameliPdf);
+
+      const priorities = Array.isArray(data.priorities) ? data.priorities : [];
+      const prioritiesLabels = labelsFromKeys(priorities);
+      const prioritiesObjects = selectedParcoursObjects(priorities);
+
+      const mobility = scoreFor("mob");
+      const transfer = scoreFor("transf");
+      const autonomy = scoreFor("avq");
+      const wcScore  = scoreFor("prot");
+      const recent   = scoreFor("recent");
+      const homeScore= scoreFor("home");
+
+      const recapText =
+`LGm@d – Compte-rendu autonomie
+
+Typologie : ${c.label}
+GIR : ${c.gir}
+Logique : ${c.logic}
+
+Priorités (parcours) : ${prioritiesLabels.join(" → ") || "-"}
+
+Étape 1 : programmer le bilan prévention AMELI (PDF selon l’âge).
+Étape 2 : orienter vers les parcours conseil LGm@d adaptés.
+`;
+
+      const chartRows = [
+        { key:"mob",  name:"Mobilité",            text:txtMob(mobility),        width:pct(mobility,3), opacity:sevOpacity(mobility,3) },
+        { key:"tr",   name:"Transferts",          text:txtTransf(transfer),     width:pct(transfer,2), opacity:sevOpacity(transfer,2) },
+        { key:"avq",  name:"Autonomie (AVQ)",     text:txtAVQ(autonomy),        width:pct(autonomy,2), opacity:sevOpacity(autonomy,2) },
+        { key:"wc",   name:"Toilettes / hygiène", text:txtWC(wcScore),          width:pct(wcScore,2),  opacity:sevOpacity(wcScore,2) },
+        { key:"rec",  name:"Situation récente",   text:txtRecent(recent),       width:pct(recent,2),   opacity:sevOpacity(recent,2) },
+        { key:"home", name:"Domicile",            text:txtHome(homeScore),      width:pct(homeScore,2),opacity:sevOpacity(homeScore,2) },
+      ];
+
+      let html = `
+        <div class="topmeta"><h2>${q.title}</h2></div>
+
+        <div class="resultBanner" style="background:${c.color}">
+          <h3>${c.label}</h3>
+          <p>${c.msg}</p>
+        </div>
+
+        <div class="kpiGrid">
+          <div class="kpiBox">
+            <p class="kpiLabel">GIR</p>
+            <p class="kpiValue">${c.gir}</p>
+          </div>
+          <div class="kpiBox">
+            <p class="kpiLabel">Logique</p>
+            <p class="kpiValue">${c.logic}</p>
+          </div>
+        </div>
+
+        <div class="chartBox">
+          <p class="chartTitle">Priorités (diagnostics)</p>
+          <div class="chartRows">
+            ${chartRows.map(r => `
+              <div class="chartRow">
+                <div class="chartName">${r.name}</div>
+                <div class="barTrack">
+                  <div class="barFill ${r.key}" style="width:${r.width}%;opacity:${r.opacity}"></div>
+                </div>
+                <div class="chartText">${r.text}</div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div style="margin-top:10px;">
+            <p class="kpiLabel" style="margin:0;">Parcours sélectionnés</p>
+            <div class="chips">
+              ${
+                prioritiesLabels.length
+                  ? prioritiesLabels.map(t => `<span class="chip">${t}</span>`).join("")
+                  : `<span class="chip empty">Aucun parcours sélectionné</span>`
+              }
+            </div>
+          </div>
+
+          ${
+            prioritiesObjects.length
+            ? `
+              <p class="result-pathways-title">Parcours recommandés</p>
+              <div class="result-pathways">
+                ${prioritiesObjects.map(p => `
+                  <a href="${p.url}" class="path-card">
+                    <div class="path-card-media">
+                      <img src="${p.img}" alt="${p.title}">
+                    </div>
+                    <div class="path-card-body">
+                      <div class="path-card-top">
+                        <span class="path-card-badge">MAD</span>
+                        <h3 class="path-card-title">${p.title}</h3>
+                      </div>
+                      <p class="path-card-text">${p.note || ""}</p>
+                    </div>
+                    <div class="path-card-arrow">→</div>
+                  </a>
+                `).join("")}
+              </div>
+            `
+            : ``
+          }
+        </div>
+
+        <div class="actionsRow">
+          <a class="linkbtn primary" href="${ameliHref}" target="_blank" rel="noopener">📄 Bilan prévention AMELI</a>
+          <a class="linkbtn" href="${HOME_URL}">← Retour à la page d’accueil</a>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+          <button class="linkbtn" onclick="window.print()">🖨️ Imprimer</button>
+          <button class="linkbtn" onclick="mailRecap('LGm@d – Compte-rendu autonomie', \`${recapText}\`)">✉️ Envoyer par mail</button>
+        </div>
+      `;
+
+      card.innerHTML = html;
+
+      btnNext.disabled = false;
+      info.textContent = "OK. Vous pouvez recommencer ou revenir en arrière.";
+      return;
+    }
+  }
+
+  btnPrev.addEventListener("click", () => {
+    if(step === 0){
+      goHome();
+      return;
+    }
+    step--;
+    render();
+  });
+
+  btnNext.addEventListener("click", () => {
+    if(step === totalSteps()-1){
+      for(const k of Object.keys(data)) delete data[k];
+      step = 0;
+      render();
+      return;
+    }
+    if(!hasAnswer(currentQuestion())){
+      setNextEnabled();
+      return;
+    }
+    step++;
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
